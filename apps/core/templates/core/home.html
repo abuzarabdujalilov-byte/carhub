@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Home
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Find Your Perfect Car Today</h1>
+            <p>Discover thousands of premium vehicles from trusted dealers. Your dream car is just a click away.</p>
+            <div class="hero-buttons">
+                <a href="{% url 'core:cars_list' %}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-car"></i>
+                    Browse Cars
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Cars Section -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Featured Vehicles</h2>
+            <p class="section-subtitle">Handpicked premium cars available now. Each vehicle is carefully inspected and verified.</p>
+        </div>
+
+        <div class="cards-grid">
+            {% for car in featured_cars %}
+            <div class="card">
+                <img src="{{ car.image.url }}" alt="{{ car.name }}" class="card-image">
+                <div class="card-content">
+                    <span class="card-badge">{{ car.condition }}</span>
+                    <h3 class="card-title">{{ car.name }}</h3>
+                    <p class="card-subtitle">{{ car.year }} • {{ car.brand }}</p>
+
+                    <div class="card-specs">
+                        <div class="spec-item">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>{{ car.mileage }} km</span>
+                        </div>
+                        <div class="spec-item">
+                            <i class="fas fa-gas-pump"></i>
+                            <span>{{ car.fuel_type }}</span>
+                        </div>
+                        <div class="spec-item">
+                            <i class="fas fa-cog"></i>
+                            <span>{{ car.transmission }}</span>
+                        </div>
+                    </div>
+
+                    <div class="card-price">${{ car.price|floatformat:0 }}</div>
+
+                    <div class="card-footer">
+                        <a href="{% url 'car_detail' car.id %}" class="btn btn-primary" style="flex: 1;">
+                            View Details
+                        </a>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p>No featured cars available at the moment.</p>
+            {% endfor %}
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="{% url 'core:cars_list' %}" class="btn btn-primary btn-lg">View All Cars</a>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="section" style="background: var(--white);">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Why Choose CarHub?</h2>
+            <p class="section-subtitle">We provide the best car buying experience with transparency and trust.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 class="feature-title">Verified Dealers</h3>
+                <p class="feature-description">All our dealers are verified and trusted. Your safety is our priority.</p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3 class="feature-title">Quality Inspected</h3>
+                <p class="feature-description">Every vehicle undergoes a comprehensive inspection before listing.</p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <h3 class="feature-title">Best Prices</h3>
+                <p class="feature-description">Competitive pricing with transparent cost breakdown and financing options.</p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3 class="feature-title">24/7 Support</h3>
+                <p class="feature-description">Our support team is always ready to assist you with any questions.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

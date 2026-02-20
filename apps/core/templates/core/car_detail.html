@@ -1,0 +1,1591 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Car Detail
+{% endblock %}
+
+{% block content %}
+{% load static %}
+<!-- Hero Section with Gradient -->
+<section class="car-hero">
+    <div class="hero-overlay"></div>
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{% url 'core:cars_list' %}">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <span>/</span>
+            <a href="{% url 'core:cars_list' %}">Cars</a>
+            <span>/</span>
+            <span>{{ car.brand }}</span>
+            <span>/</span>
+            <span>{{ car.name }}</span>
+        </div>
+        <div class="hero-title-section">
+            <div>
+                <span class="status-badge status-{{ car.condition|lower }}">{{ car.condition }}</span>
+                <h1 class="car-hero-title">{{ car.name }}</h1>
+                <div class="car-hero-meta">
+                    <span><i class="fas fa-calendar"></i> {{ car.year }}</span>
+                    <span><i class="fas fa-tag"></i> {{ car.brand }}</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Available Now</span>
+                </div>
+            </div>
+            <div class="hero-price-box">
+                <div class="price-label">Starting at</div>
+                <div class="hero-price">${{ car.price|floatformat:0 }}</div>
+                <div class="price-note">*Price excludes taxes & fees</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Content -->
+<section class="car-detail-section">
+    <div class="container">
+        <div class="detail-layout">
+
+            <!-- Left Column: Images & Gallery -->
+            <div class="detail-left">
+                <!-- Main Image -->
+                <div class="image-showcase">
+                    <img src="{{ car.image.url }}" alt="{{ car.name }}" class="showcase-image">
+                    <div class="image-badge">
+                        <i class="fas fa-camera"></i> Premium Gallery
+                    </div>
+                </div>
+
+                <!-- Thumbnail Gallery -->
+                <div class="image-gallery">
+                    <div class="gallery-item active">
+                        <img src="{{ car.image.url }}" alt="View 1">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="{{ car.image.url }}" alt="View 2">
+                        <div class="gallery-overlay">Interior</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="{{ car.image.url }}" alt="View 3">
+                        <div class="gallery-overlay">Engine</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="{{ car.image.url }}" alt="View 4">
+                        <div class="gallery-overlay">Side View</div>
+                    </div>
+                </div>
+
+                <!-- Quick Stats Bar -->
+                <div class="quick-stats">
+                    <div class="stat-box">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <div>
+                            <div class="stat-value">{{ car.mileage }}</div>
+                            <div class="stat-label">Kilometers</div>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fas fa-gas-pump"></i>
+                        <div>
+                            <div class="stat-value">{{ car.fuel_type }}</div>
+                            <div class="stat-label">Fuel Type</div>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fas fa-cog"></i>
+                        <div>
+                            <div class="stat-value">{{ car.transmission }}</div>
+                            <div class="stat-label">Transmission</div>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fas fa-certificate"></i>
+                        <div>
+                            <div class="stat-value">{{ car.condition }}</div>
+                            <div class="stat-label">Condition</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vehicle Overview -->
+                <div class="info-card">
+                    <h2 class="card-heading">
+                        <i class="fas fa-info-circle"></i> Vehicle Overview
+                    </h2>
+                    <p class="overview-text">
+                        {{ car.description|default:"Experience the perfect blend of performance, luxury, and innovation with this exceptional vehicle. Meticulously maintained and in pristine condition, this car represents the pinnacle of automotive engineering. Whether you're looking for daily reliability or weekend excitement, this vehicle delivers on all fronts." }}
+                    </p>
+                </div>
+
+                <!-- Technical Specifications -->
+                <div class="info-card">
+                    <h2 class="card-heading">
+                        <i class="fas fa-cogs"></i> Technical Specifications
+                    </h2>
+                    <div class="specs-grid">
+                        <div class="spec-item-detailed">
+                            <div class="spec-icon"><i class="fas fa-car"></i></div>
+                            <div class="spec-details">
+                                <div class="spec-title">Body Type</div>
+                                <div class="spec-value">Sedan / SUV</div>
+                            </div>
+                        </div>
+                        <div class="spec-item-detailed">
+                            <div class="spec-icon"><i class="fas fa-palette"></i></div>
+                            <div class="spec-details">
+                                <div class="spec-title">Exterior Color</div>
+                                <div class="spec-value">Midnight Black</div>
+                            </div>
+                        </div>
+                        <div class="spec-item-detailed">
+                            <div class="spec-icon"><i class="fas fa-couch"></i></div>
+                            <div class="spec-details">
+                                <div class="spec-title">Interior Color</div>
+                                <div class="spec-value">Leather Beige</div>
+                            </div>
+                        </div>
+                        <div class="spec-item-detailed">
+                            <div class="spec-icon"><i class="fas fa-users"></i></div>
+                            <div class="spec-details">
+                                <div class="spec-title">Seating Capacity</div>
+                                <div class="spec-value">5 Persons</div>
+                            </div>
+                        </div>
+                        <div class="spec-item-detailed">
+                            <div class="spec-icon"><i class="fas fa-door-open"></i></div>
+                            <div class="spec-details">
+                                <div class="spec-title">Doors</div>
+                                <div class="spec-value">4 Doors</div>
+                            </div>
+                        </div>
+                        <div class="spec-item-detailed">
+                            <div class="spec-icon"><i class="fas fa-horse-head"></i></div>
+                            <div class="spec-details">
+                                <div class="spec-title">Engine Power</div>
+                                <div class="spec-value">250+ HP</div>
+                            </div>
+                        </div>
+                        <div class="spec-item-detailed">
+                            <div class="spec-icon"><i class="fas fa-bolt"></i></div>
+                            <div class="spec-details">
+                                <div class="spec-title">Acceleration</div>
+                                <div class="spec-value">0-100 in 6.5s</div>
+                            </div>
+                        </div>
+                        <div class="spec-item-detailed">
+                            <div class="spec-icon"><i class="fas fa-road"></i></div>
+                            <div class="spec-details">
+                                <div class="spec-title">Drive Type</div>
+                                <div class="spec-value">AWD / FWD</div>
+                            </div>
+                        </div>
+                        <div class="spec-item-detailed">
+                            <div class="spec-icon"><i class="fas fa-oil-can"></i></div>
+                            <div class="spec-details">
+                                <div class="spec-title">Engine Size</div>
+                                <div class="spec-value">2.0L - 3.5L</div>
+                            </div>
+                        </div>
+                        <div class="spec-item-detailed">
+                            <div class="spec-icon"><i class="fas fa-gauge-high"></i></div>
+                            <div class="spec-details">
+                                <div class="spec-title">Top Speed</div>
+                                <div class="spec-value">220 km/h</div>
+                            </div>
+                        </div>
+                        <div class="spec-item-detailed">
+                            <div class="spec-icon"><i class="fas fa-leaf"></i></div>
+                            <div class="spec-details">
+                                <div class="spec-title">Fuel Economy</div>
+                                <div class="spec-value">7.5L/100km</div>
+                            </div>
+                        </div>
+                        <div class="spec-item-detailed">
+                            <div class="spec-icon"><i class="fas fa-id-card"></i></div>
+                            <div class="spec-details">
+                                <div class="spec-title">VIN</div>
+                                <div class="spec-value">1HGBH41JXMN109186</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Features & Amenities -->
+                <div class="info-card">
+                    <h2 class="card-heading">
+                        <i class="fas fa-star"></i> Features & Amenities
+                    </h2>
+
+                    <div class="features-section">
+                        <h3 class="feature-category">
+                            <i class="fas fa-shield-alt"></i> Safety Features
+                        </h3>
+                        <div class="features-list">
+                            <div class="feature-tag"><i class="fas fa-check"></i> Anti-lock Braking System (ABS)</div>
+                            <div class="feature-tag"><i class="fas fa-check"></i> Electronic Stability Control</div>
+                            <div class="feature-tag"><i class="fas fa-check"></i> Multiple Airbags</div>
+                            <div class="feature-tag"><i class="fas fa-check"></i> Blind Spot Monitoring</div>
+                            <div class="feature-tag"><i class="fas fa-check"></i> Lane Departure Warning</div>
+                            <div class="feature-tag"><i class="fas fa-check"></i> Backup Camera</div>
+                            <div class="feature-tag"><i class="fas fa-check"></i> Parking Sensors</div>
+                            <div class="feature-tag"><i class="fas fa-check"></i> Traction Control</div>
+                        </div>
+                    </div>
+
+                    <div class="features-section">
+                        <h3 class="feature-category">
+                            <i class="fas fa-couch"></i> Comfort & Convenience
+                        </h3>
+                        <div class="features-list">
+                            <div class="feature-tag"><i class="fas fa-check"></i> Climate Control (Dual Zone)</div>
+                            <div class="feature-tag"><i class="fas fa-check"></i> Leather Interior</div>
+                            <div class="feature-tag"><i class="fas fa-check"></i> Power Adjustable Seats</div>
+                            <div class="feature-tag"><i class="fas fa-check"></i> Heated Seats</div>
+                            <div class="feature-tag"><i class="fas fa-check"></i> Sunroof / Moonroof</div>
+                            <div class="feature-tag"><i class="fas fa-check"></i> Keyless Entry</div>
+                            <div class="feature-tag"><i class="fas fa-check"></i> Push Button Start</div>
+                            <div class="feature-tag"><i class="fas fa-check"></i> Cruise Control</div>
+                        </div>
+                    </div>
+
+                    <div class="features-section">
+                        <h3 class="feature-category">
+                            <i class="fas fa-tv"></i> Technology & Entertainment
+                        </h3>
+                        <div class="features-list">
+                            <div class="feature-tag"><i class="fas fa-check"></i> Touchscreen Display</div>
+                            <div class="feature-tag"><i class="fas fa-check"></i> Navigation System</div>
+                            <div class="feature-tag"><i class="fas fa-check"></i> Bluetooth Connectivity</div>
+                            <div class="feature-tag"><i class="fas fa-check"></i> Apple CarPlay / Android Auto</div>
+                            <div class="feature-tag"><i class="fas fa-check"></i> Premium Sound System</div>
+                            <div class="feature-tag"><i class="fas fa-check"></i> USB Ports</div>
+                            <div class="feature-tag"><i class="fas fa-check"></i> Wireless Charging</div>
+                            <div class="feature-tag"><i class="fas fa-check"></i> WiFi Hotspot</div>
+                        </div>
+                    </div>
+
+                    <div class="features-section">
+                        <h3 class="feature-category">
+                            <i class="fas fa-gem"></i> Exterior Features
+                        </h3>
+                        <div class="features-list">
+                            <div class="feature-tag"><i class="fas fa-check"></i> LED Headlights</div>
+                            <div class="feature-tag"><i class="fas fa-check"></i> Fog Lights</div>
+                            <div class="feature-tag"><i class="fas fa-check"></i> Alloy Wheels</div>
+                            <div class="feature-tag"><i class="fas fa-check"></i> Power Mirrors</div>
+                            <div class="feature-tag"><i class="fas fa-check"></i> Rain Sensing Wipers</div>
+                            <div class="feature-tag"><i class="fas fa-check"></i> Roof Rails</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Pricing & Actions -->
+            <div class="detail-right">
+
+                <!-- Price Card -->
+                <div class="price-card-sticky">
+                    <div class="price-header">
+                        <div class="price-main">
+                            <div class="price-amount">${{ car.price|floatformat:0 }}</div>
+                            <div class="price-subtitle">or ${{ monthly_payment|floatformat:0 }}
+/mo for 48 months</div>
+                        </div>
+                    </div>
+
+                    <div class="price-breakdown">
+                        <div class="breakdown-row">
+                            <span>Base Price</span>
+                            <span>${{ car.price|floatformat:0 }}</span>
+                        </div>
+                        <div class="breakdown-row">
+                            <span>Est. Taxes & Fees</span>
+                            <span>${{ tax_amount|floatformat:0 }}</span>
+                        </div>
+                        <div class="breakdown-row total">
+                            <span>Total Price</span>
+                            <span>${{ tax_amount|floatformat:0 }}</span>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-action btn-primary-action" onclick="alert('Test drive booking coming soon!')">
+                            <i class="fas fa-calendar-check"></i>
+                            Schedule Test Drive
+                        </button>
+
+                        <button class="btn-action btn-secondary-action" onclick="alert('Finance calculator coming soon!')">
+                            <i class="fas fa-calculator"></i>
+                            Get Financing
+                        </button>
+
+                        <form method="POST" action="{% url 'core:toggle_beloved' car.id %}" style="width: 100%;">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-action btn-outline-action">
+                                <i class="fas fa-heart {% if user.is_authenticated and user in car.beloved_by.all %}filled{% endif %}"></i>
+                                {% if user.is_authenticated and user in car.beloved_by.all %}
+                                    Saved to Favorites
+                                {% else %}
+                                    Save to Favorites
+                                {% endif %}
+                            </button>
+                        </form>
+
+                        <button class="btn-action btn-outline-action" onclick="alert('Contact form coming soon!')">
+                            <i class="fas fa-envelope"></i>
+                            Contact Seller
+                        </button>
+                    </div>
+
+                    <div class="trust-badges">
+                        <div class="badge-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Verified Dealer</span>
+                        </div>
+                        <div class="badge-item">
+                            <i class="fas fa-certificate"></i>
+                            <span>Certified Vehicle</span>
+                        </div>
+                        <div class="badge-item">
+                            <i class="fas fa-history"></i>
+                            <span>Full History</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seller Info -->
+                <div class="seller-card">
+                    <h3 class="seller-heading">
+                        <i class="fas fa-user-tie"></i> Seller Information
+                    </h3>
+                    <div class="seller-info">
+                        <div class="seller-avatar">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div>
+                            <div class="seller-name">Premium Auto Dealers</div>
+                            <div class="seller-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>4.8 (127 reviews)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="seller-stats">
+                        <div class="seller-stat">
+                            <i class="fas fa-car"></i>
+                            <div>
+                                <strong>150+</strong>
+                                <span>Cars Sold</span>
+                            </div>
+                        </div>
+                        <div class="seller-stat">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong>&lt;2hrs</strong>
+                                <span>Response Time</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Warranty Info -->
+                <div class="warranty-card">
+                    <h3 class="warranty-heading">
+                        <i class="fas fa-shield-alt"></i> Warranty & Protection
+                    </h3>
+                    <div class="warranty-items">
+                        <div class="warranty-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <strong>30-Day Money Back</strong>
+                                <p>Full refund within 30 days</p>
+                            </div>
+                        </div>
+                        <div class="warranty-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <strong>6-Month Warranty</strong>
+                                <p>Comprehensive coverage included</p>
+                            </div>
+                        </div>
+                        <div class="warranty-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <strong>Free Inspection</strong>
+                                <p>150-point inspection report</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Financing Calculator -->
+                <div class="calculator-card">
+                    <h3 class="calculator-heading">
+                        <i class="fas fa-calculator"></i> Payment Calculator
+                    </h3>
+                    <div class="calculator-inputs">
+                        <div class="input-group">
+                            <label>Down Payment</label>
+                            <input type="number" value="5000" class="calc-input">
+                        </div>
+                        <div class="input-group">
+                            <label>Loan Term</label>
+                            <select class="calc-input">
+                                <option>36 months</option>
+                                <option selected>48 months</option>
+                                <option>60 months</option>
+                                <option>72 months</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Interest Rate</label>
+                            <input type="number" value="4.5" step="0.1" class="calc-input">
+                        </div>
+                    </div>
+                    <div class="calculator-result">
+                        <div class="result-label">Estimated Monthly Payment</div>
+                        <div class="result-value">${{ monthly_payment|floatformat:0 }}/mo</div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Back to Listings -->
+        <div class="back-section">
+            <a href="{% url 'core:cars_list' %}" class="btn-back">
+                <i class="fas fa-arrow-left"></i>
+                Back to All Listings
+            </a>
+        </div>
+
+    </div>
+<!-- ================= PREMIUM DARK REVIEWS SECTION ================= -->
+<div style="
+    margin-top:60px;
+    padding:50px;
+    border-radius:24px;
+    background: linear-gradient(145deg, #071c2f, #0b2c4d);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+    color:white;
+    position:relative;
+    overflow:hidden;
+">
+
+    <!-- Decorative Glow -->
+    <div style="
+        position:absolute;
+        top:-100px;
+        right:-100px;
+        width:300px;
+        height:300px;
+        background: radial-gradient(circle, rgba(30,144,255,0.4), transparent 70%);
+        filter: blur(80px);
+    "></div>
+
+    <h2 style="
+        font-size:32px;
+        font-weight:700;
+        margin-bottom:35px;
+        letter-spacing:1px;
+    ">
+        <i class="fas fa-star" style="color:#4db8ff;"></i>
+        Customer Reviews
+    </h2>
+
+    <!-- Average Rating Panel -->
+    <div style="
+        background: rgba(255,255,255,0.05);
+        border:1px solid rgba(255,255,255,0.08);
+        padding:25px;
+        border-radius:18px;
+        margin-bottom:35px;
+        backdrop-filter: blur(10px);
+    ">
+        <div style="font-size:18px; opacity:0.8;">Average Rating</div>
+        <div style="font-size:42px; font-weight:700; color:#4db8ff;">
+            {{ car.average_rating|default:"0" }}
+            <span style="font-size:18px; color:white;">/ 5</span>
+        </div>
+    </div>
+
+    <!-- Reviews -->
+    {% for review in reviews %}
+    <div style="
+        background: linear-gradient(145deg, #0c2f52, #08213b);
+        padding:30px;
+        border-radius:20px;
+        margin-bottom:25px;
+        border:1px solid rgba(255,255,255,0.06);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        transition: all 0.3s ease;
+    "
+    onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 20px 50px rgba(0,0,0,0.6)'"
+    onmouseout="this.style.transform='translateY(0px)'; this.style.boxShadow='0 15px 40px rgba(0,0,0,0.4)'">
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+            <div style="font-weight:600; font-size:18px;">
+                <i class="fas fa-user-circle" style="color:#4db8ff;"></i>
+                {{ review.user.username }}
+            </div>
+
+            <div style="color:#ffd700; font-size:16px;">
+                {% for i in "12345" %}
+                    {% if forloop.counter <= review.rating %}
+                        <i class="fas fa-star"></i>
+                    {% else %}
+                        <i class="far fa-star" style="opacity:0.3;"></i>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+
+        <p style="
+            line-height:1.8;
+            font-size:15px;
+            opacity:0.9;
+            margin-bottom:10px;
+        ">
+            {{ review.text }}
+        </p>
+
+        <div style="font-size:13px; opacity:0.5;">
+            {{ review.created_at }}
+        </div>
+
+    </div>
+    {% empty %}
+        <div style="
+            background: rgba(255,255,255,0.05);
+            padding:25px;
+            border-radius:18px;
+            text-align:center;
+            opacity:0.7;
+        ">
+            No reviews yet. Be the first to share your experience.
+        </div>
+    {% endfor %}
+
+  <!-- ================= LEAVE A MESSAGE ================= -->
+<div style="
+    margin-top:60px;
+    padding:45px;
+    border-radius:24px;
+    background: linear-gradient(145deg, #061a2b, #0b2c4d);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+    color:white;
+">
+
+    <h3 style="
+        font-size:28px;
+        font-weight:700;
+        margin-bottom:30px;
+        letter-spacing:1px;
+    ">
+        <i class="fas fa-paper-plane" style="color:#4db8ff;"></i>
+        Leave a Message
+    </h3>
+
+    {% if user.is_authenticated %}
+    <form method="POST">
+        {% csrf_token %}
+
+        <!-- Star Rating -->
+        <div style="margin-bottom:25px;">
+            <label style="display:block; margin-bottom:10px; font-weight:600;">
+                Your Rating
+            </label>
+
+            <div id="star-rating" style="font-size:28px; cursor:pointer; color:#555;">
+                <i class="fas fa-star" data-value="1"></i>
+                <i class="fas fa-star" data-value="2"></i>
+                <i class="fas fa-star" data-value="3"></i>
+                <i class="fas fa-star" data-value="4"></i>
+                <i class="fas fa-star" data-value="5"></i>
+            </div>
+
+            <!-- Hidden rating input -->
+            <input type="hidden" name="rating" id="rating-value" value="0">
+        </div>
+
+        <!-- Message -->
+        <div style="margin-bottom:25px;">
+            <label style="display:block; margin-bottom:10px; font-weight:600;">
+                Your Message
+            </label>
+            <textarea name="text" rows="5" required
+                style="
+                    width:100%;
+                    padding:15px;
+                    border-radius:15px;
+                    border:none;
+                    outline:none;
+                    background:#0e355c;
+                    color:white;
+                    resize:none;
+                    font-size:15px;
+                "
+                placeholder="Share your experience about this vehicle..."></textarea>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit"
+            style="
+                background: linear-gradient(135deg, #1e90ff, #0066ff);
+                border:none;
+                padding:14px 40px;
+                border-radius:40px;
+                font-weight:600;
+                color:white;
+                cursor:pointer;
+                font-size:15px;
+                transition: all 0.3s ease;
+                box-shadow: 0 10px 30px rgba(0,102,255,0.5);
+            "
+            onmouseover="this.style.transform='scale(1.05)'"
+            onmouseout="this.style.transform='scale(1)'">
+            Submit Review
+        </button>
+
+    </form>
+
+    {% else %}
+    <div style="
+        padding:20px;
+        background: rgba(255,255,255,0.05);
+        border-radius:15px;
+        text-align:center;
+    ">
+        Please
+        <a href="{% url 'core:register' %}" style="color:#4db8ff; font-weight:600;">
+            Register
+        </a>
+        to leave a message.
+    </div>
+    {% endif %}
+</div>
+
+<!-- ================= STAR SCRIPT ================= -->
+<script>
+    const stars = document.querySelectorAll('#star-rating i');
+    const ratingInput = document.getElementById('rating-value');
+
+    stars.forEach(star => {
+        star.addEventListener('mouseover', () => {
+            const value = star.getAttribute('data-value');
+            highlightStars(value);
+        });
+
+        star.addEventListener('click', () => {
+            const value = star.getAttribute('data-value');
+            ratingInput.value = value;
+            highlightStars(value);
+        });
+    });
+
+    document.getElementById('star-rating').addEventListener('mouseleave', () => {
+        highlightStars(ratingInput.value);
+    });
+
+    function highlightStars(value) {
+        stars.forEach(star => {
+            if (star.getAttribute('data-value') <= value) {
+                star.style.color = "#ffd700";
+            } else {
+                star.style.color = "#555";
+            }
+        });
+    }
+</script>
+
+</div>
+<!-- ================= END PREMIUM REVIEWS ================= -->
+
+<style>
+:root {
+    --auto-primary: #0066cc;
+    --auto-dark: #1a1f2e;
+    --auto-darker: #0f1419;
+    --auto-blue: #2563eb;
+    --auto-red: #dc2626;
+    --auto-gold: #f59e0b;
+    --auto-silver: #e5e7eb;
+    --auto-gray: #6b7280;
+    --auto-light: #f9fafb;
+    --auto-success: #10b981;
+}
+
+/* Hero Section */
+.car-hero {
+    position: relative;
+    background: linear-gradient(135deg, #1a1f2e 0%, #2c3e50 50%, #34495e 100%);
+    padding: 40px 0 60px;
+    color: white;
+    overflow: hidden;
+}
+
+.car-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+        radial-gradient(circle at 20% 50%, rgba(37, 99, 235, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(220, 38, 38, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg width="60" height="60" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h60v60H0z" fill="none"/><path d="M30 0v60M0 30h60" stroke="rgba(255,255,255,0.03)" stroke-width="1"/></svg>');
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+}
+
+.breadcrumb a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.breadcrumb a:hover {
+    color: white;
+}
+
+.breadcrumb span {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.hero-title-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    position: relative;
+    z-index: 1;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+}
+
+.status-new {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+}
+
+.status-used {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+}
+
+.status-certified {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: white;
+}
+
+.car-hero-title {
+    font-size: 48px;
+    font-weight: 800;
+    margin: 0 0 16px 0;
+    line-height: 1.2;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.car-hero-meta {
+    display: flex;
+    gap: 24px;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.car-hero-meta span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.car-hero-meta i {
+    color: var(--auto-gold);
+}
+
+.hero-price-box {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: right;
+    min-width: 280px;
+}
+
+.price-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.8;
+    margin-bottom: 8px;
+}
+
+.hero-price {
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--auto-gold);
+    margin-bottom: 8px;
+    text-shadow: 0 2px 10px rgba(245, 158, 11, 0.3);
+}
+
+.price-note {
+    font-size: 11px;
+    opacity: 0.6;
+}
+
+/* Main Detail Section */
+.car-detail-section {
+    padding: 60px 0;
+    background: var(--auto-light);
+}
+
+.detail-layout {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 40px;
+}
+
+/* Left Column Styles */
+.detail-left {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.image-showcase {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    background: var(--auto-darker);
+}
+
+.showcase-image {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    display: block;
+}
+
+.image-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.image-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    height: 120px;
+    border: 3px solid transparent;
+    transition: all 0.3s;
+}
+
+.gallery-item:hover,
+.gallery-item.active {
+    border-color: var(--auto-blue);
+    transform: translateY(-2px);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    color: white;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Quick Stats Bar */
+.quick-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.stat-box {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s;
+}
+
+.stat-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.stat-box i {
+    font-size: 32px;
+    color: var(--auto-blue);
+}
+
+.stat-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--auto-dark);
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: var(--auto-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Info Cards */
+.info-card {
+    background: white;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.card-heading {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--auto-dark);
+    margin: 0 0 24px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--auto-silver);
+}
+
+.card-heading i {
+    color: var(--auto-blue);
+}
+
+.overview-text {
+    line-height: 1.8;
+    color: var(--auto-gray);
+    font-size: 15px;
+}
+
+/* Specifications Grid */
+.specs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.spec-item-detailed {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background: var(--auto-light);
+    border-radius: 10px;
+    transition: all 0.3s;
+}
+
+.spec-item-detailed:hover {
+    background: #e0f2fe;
+    transform: translateX(4px);
+}
+
+.spec-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--auto-blue), #1d4ed8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.spec-title {
+    font-size: 12px;
+    color: var(--auto-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.spec-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--auto-dark);
+}
+
+/* Features Section */
+.features-section {
+    margin-bottom: 32px;
+}
+
+.features-section:last-child {
+    margin-bottom: 0;
+}
+
+.feature-category {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--auto-dark);
+    margin: 0 0 16px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.feature-category i {
+    color: var(--auto-blue);
+}
+
+.features-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.feature-tag {
+    background: var(--auto-light);
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--auto-dark);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s;
+}
+
+.feature-tag:hover {
+    background: #dcfce7;
+}
+
+.feature-tag i {
+    color: var(--auto-success);
+    font-size: 16px;
+}
+
+/* Right Column - Sticky Sidebar */
+.detail-right {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.price-card-sticky {
+    position: sticky;
+    top: 20px;
+    background: white;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    border: 2px solid var(--auto-blue);
+}
+
+.price-header {
+    margin-bottom: 24px;
+}
+
+.price-main {
+    text-align: center;
+}
+
+.price-amount {
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--auto-blue);
+    margin-bottom: 8px;
+}
+
+.price-subtitle {
+    font-size: 14px;
+    color: var(--auto-gray);
+}
+
+.price-breakdown {
+    background: var(--auto-light);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.breakdown-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 14px;
+}
+
+.breakdown-row:last-child {
+    border-bottom: none;
+}
+
+.breakdown-row.total {
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--auto-dark);
+    padding-top: 16px;
+    margin-top: 8px;
+    border-top: 2px solid var(--auto-dark);
+}
+
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btn-action {
+    width: 100%;
+    padding: 16px 24px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+}
+
+.btn-primary-action {
+    background: linear-gradient(135deg, var(--auto-blue), #1d4ed8);
+    color: white;
+}
+
+.btn-primary-action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+}
+
+.btn-secondary-action {
+    background: linear-gradient(135deg, var(--auto-gold), #d97706);
+    color: white;
+}
+
+.btn-secondary-action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4);
+}
+
+.btn-outline-action {
+    background: white;
+    color: var(--auto-dark);
+    border: 2px solid var(--auto-silver);
+}
+
+.btn-outline-action:hover {
+    border-color: var(--auto-blue);
+    color: var(--auto-blue);
+}
+
+.btn-outline-action .fa-heart.filled {
+    color: var(--auto-red);
+}
+
+.trust-badges {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--auto-silver);
+}
+
+.badge-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.badge-item i {
+    font-size: 24px;
+    color: var(--auto-success);
+}
+
+.badge-item span {
+    font-size: 11px;
+    color: var(--auto-gray);
+    font-weight: 600;
+}
+
+/* Seller Card */
+.seller-card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.seller-heading {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--auto-dark);
+    margin: 0 0 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.seller-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.seller-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--auto-blue), #1d4ed8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+}
+
+.seller-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--auto-dark);
+    margin-bottom: 6px;
+}
+
+.seller-rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 14px;
+}
+
+.seller-rating i {
+    color: var(--auto-gold);
+    font-size: 12px;
+}
+
+.seller-rating span {
+    color: var(--auto-gray);
+    margin-left: 6px;
+}
+
+.seller-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.seller-stat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: var(--auto-light);
+    border-radius: 10px;
+}
+
+.seller-stat i {
+    font-size: 24px;
+    color: var(--auto-blue);
+}
+
+.seller-stat strong {
+    display: block;
+    font-size: 18px;
+    color: var(--auto-dark);
+}
+
+.seller-stat span {
+    display: block;
+    font-size: 11px;
+    color: var(--auto-gray);
+}
+
+/* Warranty Card */
+.warranty-card {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    border-radius: 16px;
+    padding: 24px;
+    color: white;
+    box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3);
+}
+
+.warranty-heading {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.warranty-items {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.warranty-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.warranty-item i {
+    font-size: 20px;
+    margin-top: 2px;
+    opacity: 0.9;
+}
+
+.warranty-item strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.warranty-item p {
+    margin: 0;
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+/* Calculator Card */
+.calculator-card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.calculator-heading {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--auto-dark);
+    margin: 0 0 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.calculator-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--auto-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.calc-input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--auto-silver);
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--auto-dark);
+    transition: all 0.3s;
+}
+
+.calc-input:focus {
+    outline: none;
+    border-color: var(--auto-blue);
+}
+
+.calculator-result {
+    background: var(--auto-light);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.result-label {
+    font-size: 12px;
+    color: var(--auto-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.result-value {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--auto-blue);
+}
+
+/* Back Button */
+.back-section {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 32px;
+    background: white;
+    color: var(--auto-dark);
+    border: 2px solid var(--auto-silver);
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.btn-back:hover {
+    border-color: var(--auto-blue);
+    color: var(--auto-blue);
+    transform: translateX(-4px);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .detail-layout {
+        grid-template-columns: 1fr 350px;
+    }
+}
+
+@media (max-width: 968px) {
+    .detail-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .price-card-sticky {
+        position: relative;
+        top: 0;
+    }
+
+    .car-hero-title {
+        font-size: 36px;
+    }
+
+    .hero-title-section {
+        flex-direction: column;
+    }
+
+    .hero-price-box {
+        width: 100%;
+        text-align: left;
+    }
+
+    .quick-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .specs-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .features-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .car-hero {
+        padding: 30px 0 40px;
+    }
+
+    .car-hero-title {
+        font-size: 28px;
+    }
+
+    .hero-price {
+        font-size: 32px;
+    }
+
+    .image-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .quick-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .trust-badges {
+        grid-template-columns: 1fr;
+    }
+
+    .seller-stats {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}

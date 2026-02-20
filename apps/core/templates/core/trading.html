@@ -1,0 +1,738 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Trading
+{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Trade In Your Vehicle</h1>
+            <p>Get the best value for your current car and upgrade to your dream vehicle</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary btn-lg" onclick="scrollToValuation()">
+                    <i class="fas fa-calculator"></i>
+                    Get Instant Quote
+                </button>
+                <a href="{% url 'core:cars_list' %}" class="btn btn-outline btn-lg">
+                    <i class="fas fa-car"></i>
+                    Browse Inventory
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Benefits -->
+<section style="background: var(--white); padding: 80px 0;">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Why Trade In With Us?</h2>
+            <p class="section-subtitle">Get more value, less hassle</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px;">
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <h3>Top Dollar</h3>
+                <p>We offer competitive prices based on current market value</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3>Instant Offer</h3>
+                <p>Get a trade-in value estimate in under 2 minutes</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h3>Any Condition</h3>
+                <p>We accept vehicles in any condition, running or not</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <h3>Easy Process</h3>
+                <p>Simple paperwork and same-day processing</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">How Trade-In Works</h2>
+            <p class="section-subtitle">Three simple steps to get your offer</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; max-width: 1000px; margin: 0 auto;">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <div class="step-icon">
+                    <i class="fas fa-edit"></i>
+                </div>
+                <h3>Describe Your Vehicle</h3>
+                <p>Tell us about your car's make, model, year, condition, and mileage</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-icon">
+                    <i class="fas fa-clipboard-check"></i>
+                </div>
+                <div class="step-number">2</div>
+                <h3>Get Instant Offer</h3>
+                <p>Receive a competitive trade-in offer based on market data</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <div class="step-icon">
+                    <i class="fas fa-car"></i>
+                </div>
+                <h3>Trade & Upgrade</h3>
+                <p>Bring your car in and drive away in your new vehicle</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Valuation Form -->
+<section class="section" id="valuation" style="background: var(--light);">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Get Your Trade-In Value</h2>
+            <p class="section-subtitle">Fill out the form below for an instant estimate</p>
+        </div>
+
+        <div style="max-width: 1000px; margin: 0 auto; background: var(--white); padding: 60px; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);">
+            <form method="POST" action="{% url 'core:trading' %}" id="tradeInForm">
+                {% csrf_token %}
+
+                <div class="form-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-text">Step <span id="currentStep">1</span> of 4</div>
+                </div>
+
+                <!-- Step 1: Vehicle Info -->
+                <div class="valuation-step active">
+                    <h3 style="font-size: 24px; font-weight: 700; margin-bottom: 32px;">
+                        <i class="fas fa-car" style="color: var(--primary-color); margin-right: 12px;"></i>
+                        Vehicle Information
+                    </h3>
+
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+                        <div class="form-group">
+                            <label for="year">Year *</label>
+                            <select id="year" name="year" class="form-control" required>
+                                <option value="">Select Year</option>
+                                <option value="2026">2026</option>
+                                <option value="2025">2025</option>
+                                <option value="2024">2024</option>
+                                <option value="2023">2023</option>
+                                <option value="2022">2022</option>
+                                <option value="2021">2021</option>
+                                <option value="2020">2020</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="make">Make *</label>
+                            <select id="make" name="make" class="form-control" required>
+                                <option value="">Select Make</option>
+                                <option value="Toyota">Toyota</option>
+                                <option value="Honda">Honda</option>
+                                <option value="Ford">Ford</option>
+                                <option value="Chevrolet">Chevrolet</option>
+                                <option value="BMW">BMW</option>
+                                <option value="Mercedes">Mercedes-Benz</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="model">Model *</label>
+                            <input type="text" id="model" name="model" class="form-control" placeholder="e.g., Camry" required>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                        <div class="form-group">
+                            <label for="trim">Trim Level *</label>
+                            <input type="text" id="trim" name="trim" class="form-control" placeholder="e.g., LE, XLE, Limited" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="vin">VIN (Optional)</label>
+                            <input type="text" id="vin" name="vin" class="form-control" placeholder="17-digit VIN" maxlength="17">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Condition -->
+                <div class="valuation-step">
+                    <h3 style="font-size: 24px; font-weight: 700; margin-bottom: 32px;">
+                        <i class="fas fa-clipboard-check" style="color: var(--primary-color); margin-right: 12px;"></i>
+                        Vehicle Condition
+                    </h3>
+
+                    <div class="form-group">
+                        <label for="mileageInput">Current Mileage *</label>
+                        <input type="number" id="mileageInput" name="mileage" class="form-control" placeholder="Enter mileage" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Overall Condition *</label>
+                        <div class="condition-options">
+                            <label class="condition-option">
+                                <input type="radio" name="condition" value="excellent" required>
+                                <div class="condition-card">
+                                    <i class="fas fa-star"></i>
+                                    <strong>Excellent</strong>
+                                    <p>Like new, no issues</p>
+                                </div>
+                            </label>
+
+                            <label class="condition-option">
+                                <input type="radio" name="condition" value="good" required>
+                                <div class="condition-card">
+                                    <i class="fas fa-thumbs-up"></i>
+                                    <strong>Good</strong>
+                                    <p>Minor wear, well maintained</p>
+                                </div>
+                            </label>
+
+                            <label class="condition-option">
+                                <input type="radio" name="condition" value="fair" required>
+                                <div class="condition-card">
+                                    <i class="fas fa-check-circle"></i>
+                                    <strong>Fair</strong>
+                                    <p>Some issues, needs work</p>
+                                </div>
+                            </label>
+
+                            <label class="condition-option">
+                                <input type="radio" name="condition" value="poor" required>
+                                <div class="condition-card">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <strong>Poor</strong>
+                                    <p>Significant damage</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Select all that apply:</label>
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+                            <label style="display: flex; align-items: center; gap: 8px;">
+                                <input type="checkbox" name="features" value="leather">
+                                Leather Seats
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px;">
+                                <input type="checkbox" name="features" value="sunroof">
+                                Sunroof/Moonroof
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px;">
+                                <input type="checkbox" name="features" value="navigation">
+                                Navigation System
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px;">
+                                <input type="checkbox" name="features" value="backup">
+                                Backup Camera
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px;">
+                                <input type="checkbox" name="features" value="heated">
+                                Heated Seats
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px;">
+                                <input type="checkbox" name="features" value="accident">
+                                Accident Free
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Contact Info -->
+                <div class="valuation-step">
+                    <h3 style="font-size: 24px; font-weight: 700; margin-bottom: 32px;">
+                        <i class="fas fa-user" style="color: var(--primary-color); margin-right: 12px;"></i>
+                        Contact Information
+                    </h3>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" name="first_name" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" name="last_name" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                        <div class="form-group">
+                            <label for="emailTrade">Email *</label>
+                            <input type="email" id="emailTrade" name="email" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phoneTrade">Phone Number *</label>
+                            <input type="tel" id="phoneTrade" name="phone" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="zipCode">ZIP Code *</label>
+                        <input type="text" id="zipCode" name="zip" class="form-control" maxlength="5" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comments">Additional Comments (Optional)</label>
+                        <textarea id="comments" name="comments" class="form-control" rows="4" placeholder="Tell us anything else about your vehicle..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Step 4: Review & Offer -->
+                <div class="valuation-step">
+                    <h3 style="font-size: 24px; font-weight: 700; margin-bottom: 32px; text-align: center;">
+                        <i class="fas fa-check-circle" style="color: var(--secondary-color); margin-right: 12px;"></i>
+                        Your Trade-In Estimate
+                    </h3>
+
+                    <div class="offer-result">
+                        <div class="offer-amount">
+                            <div style="font-size: 18px; color: var(--gray); margin-bottom: 12px;">Estimated Trade-In Value</div>
+                            <div id="offerValue" style="font-size: 64px; font-weight: 800; color: var(--secondary-color);">$15,750</div>
+                            <div style="font-size: 14px; color: var(--gray); margin-top: 12px;">Valid for 7 days</div>
+                        </div>
+
+                        <div class="offer-details">
+                            <h4 style="font-size: 18px; font-weight: 700; margin-bottom: 20px;">Your Vehicle Summary</h4>
+                            <div class="detail-row">
+                                <span>Vehicle:</span>
+                                <strong id="summaryVehicle">-</strong>
+                            </div>
+                            <div class="detail-row">
+                                <span>Mileage:</span>
+                                <strong id="summaryMileage">-</strong>
+                            </div>
+                            <div class="detail-row">
+                                <span>Condition:</span>
+                                <strong id="summaryCondition">-</strong>
+                            </div>
+                        </div>
+
+                        <div class="offer-cta">
+                            <p style="text-align: center; color: var(--gray); margin-bottom: 24px;">
+                                Ready to trade in your vehicle? Submit this form and we'll contact you within 24 hours.
+                            </p>
+                            <div class="form-group">
+                                <label style="display: flex; align-items: center; justify-content: center; gap: 12px; cursor: pointer;">
+                                    <input type="checkbox" required style="width: 18px; height: 18px;">
+                                    <span>I agree to the <a href="{% url 'core:privacy_policy' %}" target="_blank">Terms & Conditions</a></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div style="display: flex; justify-content: space-between; margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--gray-light);">
+                    <button type="button" class="btn btn-outline btn-lg" id="prevBtnTrade" onclick="changeValuationStep(-1)" style="display: none;">
+                        <i class="fas fa-arrow-left"></i>
+                        Previous
+                    </button>
+                    <button type="button" class="btn btn-primary btn-lg" id="nextBtnTrade" onclick="changeValuationStep(1)">
+                        Next
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button type="submit" class="btn btn-primary btn-lg" id="submitBtnTrade" style="display: none;">
+                        <i class="fas fa-paper-plane"></i>
+                        Submit Trade-In Request
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+        </div>
+
+        <div style="max-width: 800px; margin: 0 auto;">
+            <div class="faq-accordion">
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>How is my trade-in value determined?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p>We use industry-leading market data, your vehicle's condition, mileage, and current demand to provide a fair and competitive offer.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Do I need to buy a car to trade in my vehicle?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p>No! While many customers use their trade-in as a down payment on a new vehicle, we also buy cars outright if you're not ready to purchase.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Can I trade in a car that I still owe money on?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p>Yes! We can work with your lender to pay off your existing loan and apply any remaining value toward your new purchase or provide you with the difference.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>What documents do I need for a trade-in?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p>You'll need your vehicle's title, registration, valid driver's license, and any loan payoff information if applicable. We'll handle the rest!</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>How long is my trade-in offer valid?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p>Your trade-in offer is valid for 7 days or 250 miles, whichever comes first. Market conditions may affect the value after this period.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .benefit-card {
+        text-align: center;
+        padding: 32px 20px;
+    }
+
+    .benefit-icon {
+        width: 90px;
+        height: 90px;
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 24px;
+    }
+
+    .benefit-icon i {
+        font-size: 40px;
+        color: var(--white);
+    }
+
+    .benefit-card h3 {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .benefit-card p {
+        color: var(--gray);
+        line-height: 1.6;
+    }
+
+    .step-card {
+        text-align: center;
+        position: relative;
+        padding-top: 60px;
+    }
+
+    .step-number {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 50px;
+        height: 50px;
+        background: var(--primary-color);
+        color: var(--white);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        font-weight: 800;
+    }
+
+    .step-icon {
+        width: 100px;
+        height: 100px;
+        background: var(--light);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 24px;
+    }
+
+    .step-icon i {
+        font-size: 48px;
+        color: var(--primary-color);
+    }
+
+    .step-card h3 {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .step-card p {
+        color: var(--gray);
+        line-height: 1.6;
+    }
+
+    .form-progress {
+        margin-bottom: 48px;
+    }
+
+    .progress-bar {
+        height: 8px;
+        background: var(--gray-light);
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 12px;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        transition: width 0.3s ease;
+        width: 25%;
+    }
+
+    .progress-text {
+        text-align: center;
+        font-weight: 600;
+        color: var(--gray);
+    }
+
+    .valuation-step {
+        display: none;
+    }
+
+    .valuation-step.active {
+        display: block;
+    }
+
+    .condition-options {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-top: 16px;
+    }
+
+    .condition-option {
+        cursor: pointer;
+    }
+
+    .condition-option input[type="radio"] {
+        display: none;
+    }
+
+    .condition-card {
+        padding: 24px 16px;
+        border: 2px solid var(--gray-light);
+        border-radius: var(--radius-lg);
+        text-align: center;
+        transition: var(--transition);
+    }
+
+    .condition-card i {
+        font-size: 36px;
+        color: var(--gray);
+        margin-bottom: 12px;
+        display: block;
+    }
+
+    .condition-card strong {
+        display: block;
+        font-size: 16px;
+        margin-bottom: 8px;
+    }
+
+    .condition-card p {
+        font-size: 13px;
+        color: var(--gray);
+        margin: 0;
+    }
+
+    .condition-option input[type="radio"]:checked + .condition-card {
+        border-color: var(--primary-color);
+        background: rgba(37, 99, 235, 0.05);
+    }
+
+    .condition-option input[type="radio"]:checked + .condition-card i {
+        color: var(--primary-color);
+    }
+
+    .offer-result {
+        background: var(--light);
+        padding: 48px;
+        border-radius: var(--radius-lg);
+    }
+
+    .offer-amount {
+        text-align: center;
+        padding: 40px;
+        background: var(--white);
+        border-radius: var(--radius-lg);
+        margin-bottom: 32px;
+    }
+
+    .offer-details {
+        background: var(--white);
+        padding: 32px;
+        border-radius: var(--radius-lg);
+        margin-bottom: 32px;
+    }
+
+    .detail-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--gray-light);
+    }
+
+    .detail-row:last-child {
+        border-bottom: none;
+    }
+
+    .detail-row span {
+        color: var(--gray);
+    }
+
+    .offer-cta {
+        background: var(--white);
+        padding: 32px;
+        border-radius: var(--radius-lg);
+    }
+
+    .faq-accordion .accordion-item {
+        margin-bottom: 16px;
+    }
+
+    @media (max-width: 768px) {
+        .condition-options {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+</style>
+
+<script>
+    let currentValuationStep = 0;
+    const valuationSteps = document.querySelectorAll('.valuation-step');
+
+    function showValuationStep(n) {
+        valuationSteps.forEach(step => step.classList.remove('active'));
+        valuationSteps[n].classList.add('active');
+
+        // Update progress
+        const progress = ((n + 1) / valuationSteps.length) * 100;
+        document.getElementById('progressFill').style.width = progress + '%';
+        document.getElementById('currentStep').textContent = n + 1;
+
+        // Show/hide buttons
+        document.getElementById('prevBtnTrade').style.display = n === 0 ? 'none' : 'inline-flex';
+        document.getElementById('nextBtnTrade').style.display = n === valuationSteps.length - 1 ? 'none' : 'inline-flex';
+        document.getElementById('submitBtnTrade').style.display = n === valuationSteps.length - 1 ? 'inline-flex' : 'none';
+
+        // Update summary on last step
+        if (n === valuationSteps.length - 1) {
+            updateSummary();
+        }
+    }
+
+    function changeValuationStep(n) {
+        currentValuationStep += n;
+        if (currentValuationStep < 0) currentValuationStep = 0;
+        if (currentValuationStep >= valuationSteps.length) currentValuationStep = valuationSteps.length - 1;
+        showValuationStep(currentValuationStep);
+    }
+
+    function updateSummary() {
+        const year = document.getElementById('year').value;
+        const make = document.getElementById('make').value;
+        const model = document.getElementById('model').value;
+        const mileage = document.getElementById('mileageInput').value;
+        const condition = document.querySelector('input[name="condition"]:checked')?.value;
+
+        document.getElementById('summaryVehicle').textContent = `${year} ${make} ${model}`;
+        document.getElementById('summaryMileage').textContent = mileage ? `${parseInt(mileage).toLocaleString()} miles` : '-';
+        document.getElementById('summaryCondition').textContent = condition ? condition.charAt(0).toUpperCase() + condition.slice(1) : '-';
+
+        // Calculate rough estimate (this is just for demo)
+        const baseValue = 20000;
+        const yearDeduction = (2026 - parseInt(year)) * 1200;
+        const mileageDeduction = (parseInt(mileage) / 10000) * 500;
+        const conditionMultiplier = {
+            'excellent': 1,
+            'good': 0.85,
+            'fair': 0.7,
+            'poor': 0.5
+        };
+
+        let estimate = baseValue - yearDeduction - mileageDeduction;
+        if (condition && conditionMultiplier[condition]) {
+            estimate *= conditionMultiplier[condition];
+        }
+
+        document.getElementById('offerValue').textContent = '$' + Math.max(1000, Math.round(estimate)).toLocaleString();
+    }
+
+    function scrollToValuation() {
+        document.getElementById('valuation').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function toggleAccordion(button) {
+        const item = button.parentElement;
+        const wasActive = item.classList.contains('active');
+
+        document.querySelectorAll('.accordion-item').forEach(i => {
+            i.classList.remove('active');
+        });
+
+        if (!wasActive) {
+            item.classList.add('active');
+        }
+    }
+
+    // Initialize
+    showValuationStep(0);
+</script>
+{% endblock %}

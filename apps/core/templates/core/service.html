@@ -1,0 +1,767 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Service
+{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Expert Vehicle Service & Maintenance</h1>
+            <p>Keep your car running smoothly with our certified technicians and state-of-the-art facilities</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary btn-lg" onclick="scrollToBooking()">
+                    <i class="fas fa-calendar-check"></i>
+                    Book Service
+                </button>
+                <a href="{% url 'core:service_parts' %}" class="btn btn-outline btn-lg">
+                    <i class="fas fa-cog"></i>
+                    Order Parts
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Service Stats -->
+<section style="background: var(--white); padding: 60px 0;">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; text-align: center;">
+            <div>
+                <div style="font-size: 48px; font-weight: 800; color: var(--primary-color); margin-bottom: 8px;">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div style="font-size: 36px; font-weight: 800; color: var(--dark); margin-bottom: 8px;">50K+</div>
+                <div style="color: var(--gray); font-weight: 600;">Cars Serviced</div>
+            </div>
+            <div>
+                <div style="font-size: 48px; font-weight: 800; color: var(--secondary-color); margin-bottom: 8px;">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <div style="font-size: 36px; font-weight: 800; color: var(--dark); margin-bottom: 8px;">ASE</div>
+                <div style="color: var(--gray); font-weight: 600;">Certified Techs</div>
+            </div>
+            <div>
+                <div style="font-size: 48px; font-weight: 800; color: var(--warning); margin-bottom: 8px;">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div style="font-size: 36px; font-weight: 800; color: var(--dark); margin-bottom: 8px;">24/7</div>
+                <div style="color: var(--gray); font-weight: 600;">Service Available</div>
+            </div>
+            <div>
+                <div style="font-size: 48px; font-weight: 800; color: var(--danger); margin-bottom: 8px;">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div style="font-size: 36px; font-weight: 800; color: var(--dark); margin-bottom: 8px;">4.9/5</div>
+                <div style="color: var(--gray); font-weight: 600;">Customer Rating</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Service Categories -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Our Services</h2>
+            <p class="section-subtitle">Comprehensive automotive care for all makes and models</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-oil-can"></i>
+                </div>
+                <h3>Oil Change</h3>
+                <p>Premium oil and filter replacement with multi-point inspection</p>
+                <div class="service-price">Starting at $49.99</div>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Synthetic or conventional oil</li>
+                    <li><i class="fas fa-check"></i> Oil filter replacement</li>
+                    <li><i class="fas fa-check"></i> Fluid level check</li>
+                    <li><i class="fas fa-check"></i> Tire pressure check</li>
+                </ul>
+                <button class="btn btn-primary" style="width: 100%;" onclick="selectService('Oil Change')">
+                    Book Now
+                </button>
+            </div>
+
+            <div class="service-card featured">
+                <div class="service-badge">Popular</div>
+                <div class="service-icon">
+                    <i class="fas fa-wrench"></i>
+                </div>
+                <h3>Full Service</h3>
+                <p>Complete maintenance package for optimal vehicle performance</p>
+                <div class="service-price">Starting at $199.99</div>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Oil & filter change</li>
+                    <li><i class="fas fa-check"></i> Brake inspection</li>
+                    <li><i class="fas fa-check"></i> Tire rotation</li>
+                    <li><i class="fas fa-check"></i> Battery test</li>
+                    <li><i class="fas fa-check"></i> Air filter replacement</li>
+                </ul>
+                <button class="btn btn-primary" style="width: 100%;" onclick="selectService('Full Service')">
+                    Book Now
+                </button>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-car-battery"></i>
+                </div>
+                <h3>Brake Service</h3>
+                <p>Expert brake repair and replacement for your safety</p>
+                <div class="service-price">Starting at $149.99</div>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Brake pad replacement</li>
+                    <li><i class="fas fa-check"></i> Rotor resurfacing</li>
+                    <li><i class="fas fa-check"></i> Brake fluid flush</li>
+                    <li><i class="fas fa-check"></i> System inspection</li>
+                </ul>
+                <button class="btn btn-primary" style="width: 100%;" onclick="selectService('Brake Service')">
+                    Book Now
+                </button>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-tire"></i>
+                </div>
+                <h3>Tire Service</h3>
+                <p>Complete tire solutions including rotation, balancing, and replacement</p>
+                <div class="service-price">Starting at $79.99</div>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Tire rotation</li>
+                    <li><i class="fas fa-check"></i> Wheel balancing</li>
+                    <li><i class="fas fa-check"></i> Alignment check</li>
+                    <li><i class="fas fa-check"></i> Pressure monitoring</li>
+                </ul>
+                <button class="btn btn-primary" style="width: 100%;" onclick="selectService('Tire Service')">
+                    Book Now
+                </button>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-battery-full"></i>
+                </div>
+                <h3>Battery Service</h3>
+                <p>Battery testing, charging, and replacement services</p>
+                <div class="service-price">Starting at $89.99</div>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Battery testing</li>
+                    <li><i class="fas fa-check"></i> Terminal cleaning</li>
+                    <li><i class="fas fa-check"></i> Replacement available</li>
+                    <li><i class="fas fa-check"></i> Warranty included</li>
+                </ul>
+                <button class="btn btn-primary" style="width: 100%;" onclick="selectService('Battery Service')">
+                    Book Now
+                </button>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-thermometer-half"></i>
+                </div>
+                <h3>AC Service</h3>
+                <p>Air conditioning repair, recharge, and maintenance</p>
+                <div class="service-price">Starting at $119.99</div>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> AC system inspection</li>
+                    <li><i class="fas fa-check"></i> Refrigerant recharge</li>
+                    <li><i class="fas fa-check"></i> Leak detection</li>
+                    <li><i class="fas fa-check"></i> Compressor check</li>
+                </ul>
+                <button class="btn btn-primary" style="width: 100%;" onclick="selectService('AC Service')">
+                    Book Now
+                </button>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <h3>Diagnostics</h3>
+                <p>Advanced computer diagnostics to identify issues quickly</p>
+                <div class="service-price">Starting at $59.99</div>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Computer scan</li>
+                    <li><i class="fas fa-check"></i> Error code reading</li>
+                    <li><i class="fas fa-check"></i> Detailed report</li>
+                    <li><i class="fas fa-check"></i> Repair estimates</li>
+                </ul>
+                <button class="btn btn-primary" style="width: 100%;" onclick="selectService('Diagnostics')">
+                    Book Now
+                </button>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-car-crash"></i>
+                </div>
+                <h3>Transmission</h3>
+                <p>Transmission service, repair, and fluid replacement</p>
+                <div class="service-price">Starting at $179.99</div>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Fluid change</li>
+                    <li><i class="fas fa-check"></i> Filter replacement</li>
+                    <li><i class="fas fa-check"></i> System flush</li>
+                    <li><i class="fas fa-check"></i> Performance test</li>
+                </ul>
+                <button class="btn btn-primary" style="width: 100%;" onclick="selectService('Transmission')">
+                    Book Now
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Service Process -->
+<section class="section" style="background: var(--light);">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Our Service Process</h2>
+            <p class="section-subtitle">Simple, transparent, and efficient</p>
+        </div>
+
+        <div class="process-timeline">
+            <div class="process-item">
+                <div class="process-number">1</div>
+                <div class="process-content">
+                    <div class="process-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Book Appointment</h3>
+                    <p>Schedule online or call us. Choose your preferred date and time.</p>
+                </div>
+            </div>
+
+            <div class="process-connector"></div>
+
+            <div class="process-item">
+                <div class="process-number">2</div>
+                <div class="process-content">
+                    <div class="process-icon">
+                        <i class="fas fa-car-side"></i>
+                    </div>
+                    <h3>Drop Off Vehicle</h3>
+                    <p>Bring your car to our facility. We offer free shuttle service.</p>
+                </div>
+            </div>
+
+            <div class="process-connector"></div>
+
+            <div class="process-item">
+                <div class="process-number">3</div>
+                <div class="process-content">
+                    <div class="process-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Inspection</h3>
+                    <p>Our technicians perform a thorough inspection and diagnosis.</p>
+                </div>
+            </div>
+
+            <div class="process-connector"></div>
+
+            <div class="process-item">
+                <div class="process-number">4</div>
+                <div class="process-content">
+                    <div class="process-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <h3>Approval</h3>
+                    <p>We provide a detailed estimate and get your approval.</p>
+                </div>
+            </div>
+
+            <div class="process-connector"></div>
+
+            <div class="process-item">
+                <div class="process-number">5</div>
+                <div class="process-content">
+                    <div class="process-icon">
+                        <i class="fas fa-wrench"></i>
+                    </div>
+                    <h3>Service</h3>
+                    <p>Certified technicians perform the required work.</p>
+                </div>
+            </div>
+
+            <div class="process-connector"></div>
+
+            <div class="process-item">
+                <div class="process-number">6</div>
+                <div class="process-content">
+                    <div class="process-icon">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <h3>Pick Up</h3>
+                    <p>Collect your vehicle with a detailed service report.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Booking Section -->
+<section class="section" id="booking">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Book Your Service Appointment</h2>
+            <p class="section-subtitle">Choose your preferred date and time</p>
+        </div>
+
+        <div style="max-width: 1000px; margin: 0 auto; background: var(--white); padding: 60px; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);">
+            <form method="POST" action="{% url 'core:service' %}">
+                {% csrf_token %}
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+                    <!-- Left Column -->
+                    <div>
+                        <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 24px;">Vehicle Information</h3>
+
+                        <div class="form-group">
+                            <label for="vehicleMake">Make *</label>
+                            <select id="vehicleMake" name="make" class="form-control" required>
+                                <option value="">Select Make</option>
+                                <option value="Toyota">Toyota</option>
+                                <option value="Honda">Honda</option>
+                                <option value="Ford">Ford</option>
+                                <option value="Chevrolet">Chevrolet</option>
+                                <option value="BMW">BMW</option>
+                                <option value="Mercedes">Mercedes-Benz</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="vehicleModel">Model *</label>
+                            <input type="text" id="vehicleModel" name="model" class="form-control" required>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                            <div class="form-group">
+                                <label for="vehicleYear">Year *</label>
+                                <input type="number" id="vehicleYear" name="year" class="form-control" min="1990" max="2026" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="mileage">Mileage *</label>
+                                <input type="number" id="mileage" name="mileage" class="form-control" placeholder="Miles" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="serviceType">Service Type *</label>
+                            <select id="serviceType" name="service_type" class="form-control" required>
+                                <option value="">Select Service</option>
+                                <option value="Oil Change">Oil Change</option>
+                                <option value="Full Service">Full Service</option>
+                                <option value="Brake Service">Brake Service</option>
+                                <option value="Tire Service">Tire Service</option>
+                                <option value="Battery Service">Battery Service</option>
+                                <option value="AC Service">AC Service</option>
+                                <option value="Diagnostics">Diagnostics</option>
+                                <option value="Transmission">Transmission Service</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Describe the Issue (Optional)</label>
+                            <textarea id="description" name="description" class="form-control" rows="4" placeholder="Tell us what's happening with your vehicle..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div>
+                        <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 24px;">Contact & Appointment</h3>
+
+                        <div class="form-group">
+                            <label for="customerName">Full Name *</label>
+                            <input type="text" id="customerName" name="name" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customerEmail">Email *</label>
+                            <input type="email" id="customerEmail" name="email" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customerPhone">Phone Number *</label>
+                            <input type="tel" id="customerPhone" name="phone" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="appointmentDate">Preferred Date *</label>
+                            <input type="date" id="appointmentDate" name="date" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="appointmentTime">Preferred Time *</label>
+                            <select id="appointmentTime" name="time" class="form-control" required>
+                                <option value="">Select Time</option>
+                                <option value="08:00">8:00 AM</option>
+                                <option value="09:00">9:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="12:00">12:00 PM</option>
+                                <option value="13:00">1:00 PM</option>
+                                <option value="14:00">2:00 PM</option>
+                                <option value="15:00">3:00 PM</option>
+                                <option value="16:00">4:00 PM</option>
+                                <option value="17:00">5:00 PM</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label style="display: flex; align-items: center; gap: 12px; cursor: pointer;">
+                                <input type="checkbox" name="shuttle" style="width: 18px; height: 18px;">
+                                <span>I need shuttle service</span>
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <label style="display: flex; align-items: center; gap: 12px; cursor: pointer;">
+                                <input type="checkbox" name="loaner" style="width: 18px; height: 18px;">
+                                <span>I need a loaner vehicle</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--gray-light);">
+                    <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                        <i class="fas fa-calendar-check"></i>
+                        Confirm Appointment
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Service Guarantee -->
+<section class="section" style="background: var(--dark); color: var(--white);">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title" style="color: var(--white);">Our Service Guarantee</h2>
+            <p class="section-subtitle" style="color: var(--gray-light);">Your satisfaction is our top priority</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;">
+            <div style="text-align: center;">
+                <div style="width: 80px; height: 80px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px;">
+                    <i class="fas fa-shield-alt" style="font-size: 40px; color: var(--secondary-color);"></i>
+                </div>
+                <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 12px;">12-Month Warranty</h3>
+                <p style="color: var(--gray-light); line-height: 1.7;">All repairs backed by our comprehensive 12-month/12,000-mile warranty.</p>
+            </div>
+
+            <div style="text-align: center;">
+                <div style="width: 80px; height: 80px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px;">
+                    <i class="fas fa-dollar-sign" style="font-size: 40px; color: var(--secondary-color);"></i>
+                </div>
+                <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 12px;">Price Match Guarantee</h3>
+                <p style="color: var(--gray-light); line-height: 1.7;">Find a lower price? We'll match it and give you an additional 10% off.</p>
+            </div>
+
+            <div style="text-align: center;">
+                <div style="width: 80px; height: 80px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px;">
+                    <i class="fas fa-smile" style="font-size: 40px; color: var(--secondary-color);"></i>
+                </div>
+                <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 12px;">100% Satisfaction</h3>
+                <p style="color: var(--gray-light); line-height: 1.7;">Not happy with our service? We'll make it right or refund your money.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">What Our Customers Say</h2>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;">
+            <div class="testimonial-card">
+                <div class="testimonial-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"Best service center I've ever been to! Professional, fast, and affordable. They even washed my car!"</p>
+                <div class="testimonial-author">
+                    <strong>Sarah Johnson</strong>
+                    <span>Toyota Camry Owner</span>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"Honest and trustworthy mechanics. They explained everything clearly and didn't try to upsell me."</p>
+                <div class="testimonial-author">
+                    <strong>Mike Davis</strong>
+                    <span>Honda Accord Owner</span>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"Quick turnaround and great prices. The shuttle service was super convenient. Highly recommend!"</p>
+                <div class="testimonial-author">
+                    <strong>Emily Chen</strong>
+                    <span>BMW 3 Series Owner</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 32px;
+    }
+
+    .service-card {
+        background: var(--white);
+        padding: 40px;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        position: relative;
+    }
+
+    .service-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .service-card.featured {
+        border: 3px solid var(--primary-color);
+    }
+
+    .service-badge {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: var(--primary-color);
+        color: var(--white);
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .service-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 24px;
+    }
+
+    .service-icon i {
+        font-size: 36px;
+        color: var(--white);
+    }
+
+    .service-card h3 {
+        font-size: 24px;
+        font-weight: 800;
+        margin-bottom: 12px;
+    }
+
+    .service-card p {
+        color: var(--gray);
+        margin-bottom: 20px;
+        line-height: 1.6;
+    }
+
+    .service-price {
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--primary-color);
+        margin-bottom: 20px;
+    }
+
+    .service-features {
+        list-style: none;
+        margin-bottom: 24px;
+        padding: 20px 0;
+        border-top: 1px solid var(--gray-light);
+        border-bottom: 1px solid var(--gray-light);
+    }
+
+    .service-features li {
+        padding: 8px 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--gray);
+        font-size: 14px;
+    }
+
+    .service-features i {
+        color: var(--secondary-color);
+    }
+
+    .process-timeline {
+        display: grid;
+        grid-template-columns: repeat(11, 1fr);
+        gap: 0;
+        align-items: start;
+    }
+
+    .process-item {
+        grid-column: span 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .process-connector {
+        grid-column: span 1;
+        height: 3px;
+        background: var(--gray-light);
+        margin-top: 40px;
+    }
+
+    .process-number {
+        width: 80px;
+        height: 80px;
+        background: var(--primary-color);
+        color: var(--white);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        font-weight: 800;
+        margin-bottom: 24px;
+    }
+
+    .process-content {
+        max-width: 200px;
+    }
+
+    .process-icon {
+        width: 60px;
+        height: 60px;
+        background: var(--light);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 16px;
+    }
+
+    .process-icon i {
+        font-size: 24px;
+        color: var(--primary-color);
+    }
+
+    .process-content h3 {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .process-content p {
+        font-size: 14px;
+        color: var(--gray);
+        line-height: 1.6;
+    }
+
+    .testimonial-card {
+        background: var(--white);
+        padding: 32px;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow);
+    }
+
+    .testimonial-stars {
+        color: var(--warning);
+        margin-bottom: 16px;
+        font-size: 18px;
+    }
+
+    .testimonial-text {
+        color: var(--gray);
+        line-height: 1.7;
+        margin-bottom: 20px;
+        font-style: italic;
+    }
+
+    .testimonial-author strong {
+        display: block;
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 4px;
+    }
+
+    .testimonial-author span {
+        font-size: 14px;
+        color: var(--gray);
+    }
+
+    @media (max-width: 768px) {
+        .process-timeline {
+            grid-template-columns: 1fr;
+        }
+
+        .process-item {
+            grid-column: span 1;
+        }
+
+        .process-connector {
+            display: none;
+        }
+    }
+</style>
+
+<script>
+    function scrollToBooking() {
+        document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function selectService(serviceName) {
+        document.getElementById('serviceType').value = serviceName;
+        scrollToBooking();
+    }
+
+    // Set minimum date to today
+    document.addEventListener('DOMContentLoaded', function() {
+        const dateInput = document.getElementById('appointmentDate');
+        if (dateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.setAttribute('min', today);
+        }
+    });
+</script>
+{% endblock %}

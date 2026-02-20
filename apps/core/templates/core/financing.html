@@ -1,0 +1,505 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Financing
+{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Flexible Financing Solutions</h1>
+            <p>Drive your dream car today with our competitive financing options</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary btn-lg" onclick="scrollToCalculator()">
+                    <i class="fas fa-calculator"></i>
+                    Calculate Payment
+                </button>
+                <button class="btn btn-outline btn-lg" onclick="scrollToApplication()">
+                    <i class="fas fa-file-alt"></i>
+                    Apply Now
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Banner -->
+<section style="background: var(--white); padding: 60px 0;">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; text-align: center;">
+            <div>
+                <div style="font-size: 48px; font-weight: 800; color: var(--primary-color); margin-bottom: 8px;">2.9%</div>
+                <div style="color: var(--gray); font-weight: 600;">Starting APR</div>
+            </div>
+            <div>
+                <div style="font-size: 48px; font-weight: 800; color: var(--secondary-color); margin-bottom: 8px;">72</div>
+                <div style="color: var(--gray); font-weight: 600;">Max Months Term</div>
+            </div>
+            <div>
+                <div style="font-size: 48px; font-weight: 800; color: var(--warning); margin-bottom: 8px;">$0</div>
+                <div style="color: var(--gray); font-weight: 600;">Down Payment</div>
+            </div>
+            <div>
+                <div style="font-size: 48px; font-weight: 800; color: var(--danger); margin-bottom: 8px;">24h</div>
+                <div style="color: var(--gray); font-weight: 600;">Approval Time</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Financing Calculator -->
+<section class="section" id="calculator">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Payment Calculator</h2>
+            <p class="section-subtitle">Estimate your monthly payments with our interactive calculator</p>
+        </div>
+
+        <div style="background: var(--white); padding: 60px; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px;">
+                <!-- Calculator Inputs -->
+                <div>
+                    <div class="form-group">
+                        <label for="vehiclePrice">Vehicle Price</label>
+                        <div style="position: relative;">
+                            <span style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--gray); font-weight: 600;">$</span>
+                            <input type="number" id="vehiclePrice" class="form-control" value="25000" style="padding-left: 32px;" oninput="calculatePayment()">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="downPayment">Down Payment</label>
+                        <div style="position: relative;">
+                            <span style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--gray); font-weight: 600;">$</span>
+                            <input type="number" id="downPayment" class="form-control" value="5000" style="padding-left: 32px;" oninput="calculatePayment()">
+                        </div>
+                        <input type="range" id="downPaymentRange" min="0" max="50000" value="5000" style="width: 100%; margin-top: 12px;" oninput="syncDownPayment(this.value)">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="interestRate">Interest Rate (APR)</label>
+                        <div style="position: relative;">
+                            <input type="number" id="interestRate" class="form-control" value="4.5" step="0.1" oninput="calculatePayment()">
+                            <span style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--gray); font-weight: 600;">%</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loanTerm">Loan Term</label>
+                        <select id="loanTerm" class="form-control" onchange="calculatePayment()">
+                            <option value="24">24 months</option>
+                            <option value="36">36 months</option>
+                            <option value="48">48 months</option>
+                            <option value="60" selected>60 months</option>
+                            <option value="72">72 months</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tradeIn">Trade-In Value (Optional)</label>
+                        <div style="position: relative;">
+                            <span style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--gray); font-weight: 600;">$</span>
+                            <input type="number" id="tradeIn" class="form-control" value="0" style="padding-left: 32px;" oninput="calculatePayment()">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div>
+                    <div style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); padding: 48px; border-radius: var(--radius-lg); color: var(--white); text-align: center; margin-bottom: 24px;">
+                        <div style="opacity: 0.9; margin-bottom: 12px; font-size: 16px;">Estimated Monthly Payment</div>
+                        <div id="monthlyPayment" style="font-size: 56px; font-weight: 800; margin-bottom: 8px;">$0</div>
+                        <div style="opacity: 0.8; font-size: 14px;">Per month for <span id="termDisplay">60</span> months</div>
+                    </div>
+
+                    <div class="breakdown-card">
+                        <h4 style="font-size: 20px; font-weight: 700; margin-bottom: 24px;">Payment Breakdown</h4>
+                        <div class="breakdown-item">
+                            <span>Loan Amount</span>
+                            <strong id="loanAmount">$20,000</strong>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Total Interest</span>
+                            <strong id="totalInterest">$2,374</strong>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Total Cost</span>
+                            <strong id="totalCost">$22,374</strong>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-lg" style="width: 100%; margin-top: 24px;" onclick="scrollToApplication()">
+                        <i class="fas fa-check"></i>
+                        Apply for This Rate
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Financing Options -->
+<section class="section" style="background: var(--light);">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Our Financing Plans</h2>
+            <p class="section-subtitle">Choose the plan that works best for your budget</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;">
+            <div class="pricing-card">
+                <div class="pricing-badge">Standard</div>
+                <h3 class="pricing-title">Basic Financing</h3>
+                <div class="pricing-price">
+                    <span class="price-value">4.9%</span>
+                    <span class="price-period">APR</span>
+                </div>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> Up to 60 months</li>
+                    <li><i class="fas fa-check"></i> Minimum down payment</li>
+                    <li><i class="fas fa-check"></i> Quick approval</li>
+                    <li><i class="fas fa-check"></i> Flexible terms</li>
+                </ul>
+                <button class="btn btn-outline" style="width: 100%;">Select Plan</button>
+            </div>
+
+            <div class="pricing-card featured">
+                <div class="pricing-badge popular">Most Popular</div>
+                <h3 class="pricing-title">Premium Financing</h3>
+                <div class="pricing-price">
+                    <span class="price-value">2.9%</span>
+                    <span class="price-period">APR</span>
+                </div>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> Up to 72 months</li>
+                    <li><i class="fas fa-check"></i> $0 down available</li>
+                    <li><i class="fas fa-check"></i> Instant approval</li>
+                    <li><i class="fas fa-check"></i> Gap insurance included</li>
+                    <li><i class="fas fa-check"></i> Early payoff bonus</li>
+                </ul>
+                <button class="btn btn-primary" style="width: 100%;">Select Plan</button>
+            </div>
+
+            <div class="pricing-card">
+                <div class="pricing-badge">Exclusive</div>
+                <h3 class="pricing-title">VIP Financing</h3>
+                <div class="pricing-price">
+                    <span class="price-value">1.9%</span>
+                    <span class="price-period">APR</span>
+                </div>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> Up to 84 months</li>
+                    <li><i class="fas fa-check"></i> $0 down available</li>
+                    <li><i class="fas fa-check"></i> Priority processing</li>
+                    <li><i class="fas fa-check"></i> Premium insurance</li>
+                    <li><i class="fas fa-check"></i> Concierge service</li>
+                </ul>
+                <button class="btn btn-outline" style="width: 100%;">Select Plan</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Why Finance With CarHub?</h2>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3 class="feature-title">Fast Approval</h3>
+                <p class="feature-description">Get approved in as little as 24 hours with our streamlined process.</p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-percentage"></i>
+                </div>
+                <h3 class="feature-title">Competitive Rates</h3>
+                <p class="feature-description">We work with multiple lenders to find you the best possible rate.</p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <h3 class="feature-title">Bad Credit OK</h3>
+                <p class="feature-description">We specialize in finding financing solutions for all credit types.</p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h3 class="feature-title">Trade-Ins Welcome</h3>
+                <p class="feature-description">Use your current vehicle as a down payment to reduce your loan amount.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .breakdown-card {
+        background: var(--light);
+        padding: 32px;
+        border-radius: var(--radius-lg);
+    }
+
+    .breakdown-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--gray-light);
+    }
+
+    .breakdown-item:last-child {
+        border-bottom: none;
+        font-size: 18px;
+    }
+
+    .breakdown-item:last-child strong {
+        color: var(--primary-color);
+        font-size: 24px;
+    }
+
+    .pricing-card {
+        background: var(--white);
+        padding: 40px;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        position: relative;
+    }
+
+    .pricing-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .pricing-card.featured {
+        border: 3px solid var(--primary-color);
+        transform: scale(1.05);
+    }
+
+    .pricing-badge {
+        display: inline-block;
+        padding: 8px 20px;
+        background: var(--gray-light);
+        color: var(--dark);
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: 24px;
+    }
+
+    .pricing-badge.popular {
+        background: var(--primary-color);
+        color: var(--white);
+    }
+
+    .pricing-title {
+        font-size: 24px;
+        font-weight: 800;
+        margin-bottom: 24px;
+    }
+
+    .pricing-price {
+        margin-bottom: 32px;
+    }
+
+    .price-value {
+        font-size: 56px;
+        font-weight: 800;
+        color: var(--primary-color);
+    }
+
+    .price-period {
+        font-size: 18px;
+        color: var(--gray);
+        margin-left: 8px;
+    }
+
+    .pricing-features {
+        list-style: none;
+        margin-bottom: 32px;
+        padding: 0;
+    }
+
+    .pricing-features li {
+        padding: 12px 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--gray);
+    }
+
+    .pricing-features i {
+        color: var(--secondary-color);
+    }
+
+    .progress-steps {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 60px;
+    }
+
+    .progress-step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        flex: 0 0 auto;
+    }
+
+    .step-number {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: var(--gray-light);
+        color: var(--gray);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 18px;
+        transition: var(--transition);
+    }
+
+    .progress-step.active .step-number,
+    .progress-step.completed .step-number {
+        background: var(--primary-color);
+        color: var(--white);
+    }
+
+    .step-label {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--gray);
+    }
+
+    .progress-step.active .step-label {
+        color: var(--primary-color);
+    }
+
+    .progress-line {
+        flex: 1;
+        height: 2px;
+        background: var(--gray-light);
+        margin: 0 16px;
+        margin-bottom: 32px;
+    }
+
+    .form-step {
+        display: none;
+    }
+
+    .form-step.active {
+        display: block;
+    }
+
+    .review-summary {
+        background: var(--light);
+        padding: 32px;
+        border-radius: var(--radius-lg);
+    }
+
+    .review-summary h4 {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .review-summary p {
+        color: var(--gray);
+        margin-bottom: 24px;
+    }
+
+    @media (max-width: 768px) {
+        .progress-steps {
+            flex-wrap: wrap;
+        }
+
+        .progress-line {
+            flex: 0 0 100%;
+            margin: 8px 0;
+        }
+    }
+</style>
+
+<script>
+    let currentStep = 0;
+    const steps = document.querySelectorAll('.form-step');
+    const progressSteps = document.querySelectorAll('.progress-step');
+
+    function showStep(n) {
+        steps.forEach(step => step.classList.remove('active'));
+        progressSteps.forEach(step => step.classList.remove('active'));
+
+        steps[n].classList.add('active');
+        progressSteps[n].classList.add('active');
+
+        // Mark previous steps as completed
+        for (let i = 0; i < n; i++) {
+            progressSteps[i].classList.add('completed');
+        }
+
+        // Show/hide buttons
+        document.getElementById('prevBtn').style.display = n === 0 ? 'none' : 'inline-flex';
+        document.getElementById('nextBtn').style.display = n === steps.length - 1 ? 'none' : 'inline-flex';
+        document.getElementById('submitBtn').style.display = n === steps.length - 1 ? 'inline-flex' : 'none';
+    }
+
+    function changeStep(n) {
+        currentStep += n;
+        if (currentStep < 0) currentStep = 0;
+        if (currentStep >= steps.length) currentStep = steps.length - 1;
+        showStep(currentStep);
+    }
+
+    function scrollToCalculator() {
+        document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function scrollToApplication() {
+        document.getElementById('application').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function calculatePayment() {
+        const price = parseFloat(document.getElementById('vehiclePrice').value) || 0;
+        const down = parseFloat(document.getElementById('downPayment').value) || 0;
+        const rate = parseFloat(document.getElementById('interestRate').value) || 0;
+        const term = parseInt(document.getElementById('loanTerm').value) || 60;
+        const tradeIn = parseFloat(document.getElementById('tradeIn').value) || 0;
+
+        const loanAmount = price - down - tradeIn;
+        const monthlyRate = (rate / 100) / 12;
+        const monthlyPayment = loanAmount * (monthlyRate * Math.pow(1 + monthlyRate, term)) / (Math.pow(1 + monthlyRate, term) - 1);
+        const totalCost = monthlyPayment * term;
+        const totalInterest = totalCost - loanAmount;
+
+        document.getElementById('monthlyPayment').textContent = '$' + monthlyPayment.toFixed(0);
+        document.getElementById('loanAmount').textContent = '$' + loanAmount.toFixed(0);
+        document.getElementById('totalInterest').textContent = '$' + totalInterest.toFixed(0);
+        document.getElementById('totalCost').textContent = '$' + totalCost.toFixed(0);
+        document.getElementById('termDisplay').textContent = term;
+    }
+
+    function syncDownPayment(value) {
+        document.getElementById('downPayment').value = value;
+        calculatePayment();
+    }
+
+    // Initialize
+    showStep(0);
+    calculatePayment();
+</script>
+{% endblock %}

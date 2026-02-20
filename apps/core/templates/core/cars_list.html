@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Cars List
+{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="hero" style="padding: 80px 0;">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Browse Our Collection</h1>
+            <p>{{ total_cars }} premium vehicles available</p>
+        </div>
+    </div>
+</section>
+
+<!-- Filters & Listings -->
+<section class="section">
+    <div class="container">
+        <!-- Filters -->
+        <div class="filters">
+            <form method="GET" action="{% url 'core:cars_list' %}">
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label for="brand">Brand</label>
+                        <select name="brand" id="brand">
+                            <option value="">All Brands</option>
+                            {% for brand in brands %}
+                            <option value="{{ brand }}" {% if request.GET.brand == brand %}selected{% endif %}>
+                                {{ brand }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="price_min">Min Price</label>
+                        <input type="number" name="price_min" id="price_min" placeholder="$0" value="{{ request.GET.price_min }}">
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="price_max">Max Price</label>
+                        <input type="number" name="price_max" id="price_max" placeholder="Any" value="{{ request.GET.price_max }}">
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="year">Year</label>
+                        <select name="year" id="year">
+                            <option value="">Any Year</option>
+                            {% for year in years %}
+                            <option value="{{ year }}" {% if request.GET.year == year|stringformat:"s" %}selected{% endif %}>
+                                {{ year }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="fuel_type">Fuel Type</label>
+                        <select name="fuel_type" id="fuel_type">
+                            {% with selected_fuel=request.GET.fuel_type %}
+                            <option value="" {% if not selected_fuel %}selected{% endif %}>All Types</option>
+                            <option value="Petrol" {% if selected_fuel == "Petrol" %}selected{% endif %}>Petrol</option>
+                            <option value="Diesel" {% if selected_fuel == "Diesel" %}selected{% endif %}>Diesel</option>
+                            <option value="Electric" {% if selected_fuel == "Electric" %}selected{% endif %}>Electric</option>
+                            <option value="Hybrid" {% if selected_fuel == "Hybrid" %}selected{% endif %}>Hybrid</option>
+                            {% endwith %}
+
+
+                        </select>
+                    </div>
+
+                    <div class="filter-group" style="display: flex; align-items: flex-end;">
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-filter"></i>
+                            Apply Filters
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Results -->
+        <div class="cards-grid">
+            {% for car in cars %}
+            <div class="card">
+                <img src="{{ car.image.url }}" alt="{{ car.name }}" class="card-image">
+                <div class="card-content">
+                    <span class="card-badge">{{ car.condition }}</span>
+                    <h3 class="card-title">{{ car.name }}</h3>
+                    <p class="card-subtitle">{{ car.year }} • {{ car.brand }}</p>
+
+                    <div class="card-specs">
+                        <div class="spec-item">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>{{ car.mileage }} km</span>
+                        </div>
+                        <div class="spec-item">
+                            <i class="fas fa-gas-pump"></i>
+                            <span>{{ car.fuel_type }}</span>
+                        </div>
+                        <div class="spec-item">
+                            <i class="fas fa-cog"></i>
+                            <span>{{ car.transmission }}</span>
+                        </div>
+                    </div>
+
+                    <div class="card-price">${{ car.price|floatformat:0 }}</div>
+
+                    <div class="card-footer">
+                        <a href="{% url 'core:car_detail' car.id %}" class="btn btn-primary" style="flex: 1;">
+                            View Details
+                        </a>
+                        <form method="POST" action="{% url 'core:toggle_beloved' car.id %}" style="display:inline;">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-outline">
+        <i class="fas fa-heart
+           {% if user.is_authenticated and user in car.beloved_by.all %}text-danger{% endif %}">
+        </i>
+    </button>
+</form>
+
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px;">
+                <i class="fas fa-car" style="font-size: 64px; color: var(--gray-light); margin-bottom: 20px;"></i>
+                <h3 style="font-size: 24px; margin-bottom: 12px;">No cars found</h3>
+                <p style="color: var(--gray);">Try adjusting your filters to see more results.</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        {% if is_paginated %}
+<div style="display: flex; justify-content: center; gap: 12px; margin-top: 60px;">
+
+    {% if page_obj.has_previous %}
+        <a href="?page=1{% if querystring %}&{{ querystring }}{% endif %}" class="btn btn-outline-primary">First</a>
+        <a href="?page={{ page_obj.previous_page_number }}{% if querystring %}&{{ querystring }}{% endif %}" class="btn btn-outline-primary">Previous</a>
+    {% endif %}
+
+    <span class="btn btn-primary">
+        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+    </span>
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}{% if querystring %}&{{ querystring }}{% endif %}" class="btn btn-outline-primary">Next</a>
+        <a href="?page={{ page_obj.paginator.num_pages }}{% if querystring %}&{{ querystring }}{% endif %}" class="btn btn-outline-primary">Last</a>
+    {% endif %}
+
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block title %}
+About Us
+{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="hero" style="padding: 100px 0;">
+    <div class="container">
+        <div class="hero-content">
+            <h1>About CarHub</h1>
+            <p>Your trusted partner in finding the perfect vehicle since 2010</p>
+        </div>
+    </div>
+</section>
+
+<!-- Our Story -->
+<section class="section">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;">
+            <div>
+                <h2 class="section-title" style="text-align: left; margin-bottom: 24px;">Our Story</h2>
+                <p style="color: var(--gray); line-height: 1.8; font-size: 16px; margin-bottom: 20px;">
+                    Founded in 2010, CarHub has grown from a small local dealership to one of the most trusted online car marketplaces. Our mission is simple: make car buying transparent, convenient, and enjoyable.
+                </p>
+                <p style="color: var(--gray); line-height: 1.8; font-size: 16px; margin-bottom: 20px;">
+                    We've helped over 50,000 customers find their dream vehicles, and we're proud to maintain a 98% customer satisfaction rating. Every car on our platform undergoes rigorous inspection to ensure quality and reliability.
+                </p>
+                <p style="color: var(--gray); line-height: 1.8; font-size: 16px;">
+                    Our team of automotive experts works tirelessly to bring you the best selection of vehicles at competitive prices. Whether you're looking for a family SUV, a luxury sedan, or an eco-friendly hybrid, we've got you covered.
+                </p>
+            </div>
+            <div style="background: var(--light); height: 500px; border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
+                <i class="fas fa-building" style="font-size: 120px; color: var(--gray-light);"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats -->
+<section class="section" style="background: var(--primary-color); color: var(--white);">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; text-align: center;">
+            <div>
+                <div style="font-size: 48px; font-weight: 800; margin-bottom: 12px;">50K+</div>
+                <div style="font-size: 16px; opacity: 0.9;">Happy Customers</div>
+            </div>
+            <div>
+                <div style="font-size: 48px; font-weight: 800; margin-bottom: 12px;">5,000+</div>
+                <div style="font-size: 16px; opacity: 0.9;">Cars Available</div>
+            </div>
+            <div>
+                <div style="font-size: 48px; font-weight: 800; margin-bottom: 12px;">98%</div>
+                <div style="font-size: 16px; opacity: 0.9;">Satisfaction Rate</div>
+            </div>
+            <div>
+                <div style="font-size: 48px; font-weight: 800; margin-bottom: 12px;">15+</div>
+                <div style="font-size: 16px; opacity: 0.9;">Years Experience</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Our Team</h2>
+            <p class="section-subtitle">Meet the dedicated professionals behind CarHub</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;">
+            {% for member in team_members %}
+            <div class="card" style="text-align: center;">
+                <div style="width: 150px; height: 150px; background: var(--light); border-radius: 50%; margin: 24px auto; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-user" style="font-size: 60px; color: var(--gray-light);"></i>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title" style="font-size: 20px;">{{ member.name }}</h3>
+                    <p style="color: var(--primary-color); font-weight: 600; margin-bottom: 12px;">{{ member.position }}</p>
+                    <p style="color: var(--gray); font-size: 14px;">{{ member.bio }}</p>
+                </div>
+            </div>
+            {% empty %}
+            <!-- Default team members -->
+            <div class="card" style="text-align: center;">
+                <div style="width: 150px; height: 150px; background: var(--light); border-radius: 50%; margin: 24px auto; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-user" style="font-size: 60px; color: var(--gray-light);"></i>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title" style="font-size: 20px;">John Smith</h3>
+                    <p style="color: var(--primary-color); font-weight: 600; margin-bottom: 12px;">CEO & Founder</p>
+                    <p style="color: var(--gray); font-size: 14px;">Leading CarHub with 20+ years of automotive industry experience.</p>
+                </div>
+            </div>
+            <div class="card" style="text-align: center;">
+                <div style="width: 150px; height: 150px; background: var(--light); border-radius: 50%; margin: 24px auto; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-user" style="font-size: 60px; color: var(--gray-light);"></i>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title" style="font-size: 20px;">Sarah Johnson</h3>
+                    <p style="color: var(--primary-color); font-weight: 600; margin-bottom: 12px;">Sales Director</p>
+                    <p style="color: var(--gray); font-size: 14px;">Expert in customer relations and automotive sales strategies.</p>
+                </div>
+            </div>
+            <div class="card" style="text-align: center;">
+                <div style="width: 150px; height: 150px; background: var(--light); border-radius: 50%; margin: 24px auto; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-user" style="font-size: 60px; color: var(--gray-light);"></i>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title" style="font-size: 20px;">Mike Davis</h3>
+                    <p style="color: var(--primary-color); font-weight: 600; margin-bottom: 12px;">Chief Inspector</p>
+                    <p style="color: var(--gray); font-size: 14px;">Ensures every vehicle meets our strict quality standards.</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

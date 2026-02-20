@@ -1,0 +1,658 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Service Parts
+{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Genuine Parts & Accessories</h1>
+            <p>Quality OEM and aftermarket parts for all makes and models</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary btn-lg" onclick="scrollToCatalog()">
+                    <i class="fas fa-shopping-cart"></i>
+                    Browse Parts
+                </button>
+                <a href="{% url 'core:service' %}" class="btn btn-outline btn-lg">
+                    <i class="fas fa-wrench"></i>
+                    Book Installation
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Banner -->
+<section style="background: var(--white); padding: 60px 0;">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px;">
+            <div style="text-align: center;">
+                <div style="width: 70px; height: 70px; background: var(--light); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
+                    <i class="fas fa-shield-alt" style="font-size: 32px; color: var(--primary-color);"></i>
+                </div>
+                <h4 style="font-weight: 700; margin-bottom: 8px;">Genuine OEM Parts</h4>
+                <p style="color: var(--gray); font-size: 14px;">Authorized dealer for major brands</p>
+            </div>
+
+            <div style="text-align: center;">
+                <div style="width: 70px; height: 70px; background: var(--light); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
+                    <i class="fas fa-truck" style="font-size: 32px; color: var(--secondary-color);"></i>
+                </div>
+                <h4 style="font-weight: 700; margin-bottom: 8px;">Free Shipping</h4>
+                <p style="color: var(--gray); font-size: 14px;">On orders over $50</p>
+            </div>
+
+            <div style="text-align: center;">
+                <div style="width: 70px; height: 70px; background: var(--light); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
+                    <i class="fas fa-undo" style="font-size: 32px; color: var(--warning);"></i>
+                </div>
+                <h4 style="font-weight: 700; margin-bottom: 8px;">Easy Returns</h4>
+                <p style="color: var(--gray); font-size: 14px;">30-day return policy</p>
+            </div>
+
+            <div style="text-align: center;">
+                <div style="width: 70px; height: 70px; background: var(--light); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
+                    <i class="fas fa-tools" style="font-size: 32px; color: var(--danger);"></i>
+                </div>
+                <h4 style="font-weight: 700; margin-bottom: 8px;">Expert Installation</h4>
+                <p style="color: var(--gray); font-size: 14px;">Professional service available</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Parts Categories -->
+<section class="section" id="catalog">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Shop by Category</h2>
+            <p class="section-subtitle">Find the exact parts you need</p>
+        </div>
+
+        <div class="parts-categories">
+            <div class="category-card" onclick="filterParts('engine')">
+                <div class="category-icon">
+                    <i class="fas fa-cog"></i>
+                </div>
+                <h3>Engine Parts</h3>
+                <p>Filters, belts, spark plugs, and more</p>
+                <div class="category-count">250+ items</div>
+            </div>
+
+            <div class="category-card" onclick="filterParts('brakes')">
+                <div class="category-icon">
+                    <i class="fas fa-car-battery"></i>
+                </div>
+                <h3>Brake System</h3>
+                <p>Pads, rotors, calipers, fluids</p>
+                <div class="category-count">180+ items</div>
+            </div>
+
+            <div class="category-card" onclick="filterParts('suspension')">
+                <div class="category-icon">
+                    <i class="fas fa-car-side"></i>
+                </div>
+                <h3>Suspension</h3>
+                <p>Shocks, struts, springs, bushings</p>
+                <div class="category-count">120+ items</div>
+            </div>
+
+            <div class="category-card" onclick="filterParts('electrical')">
+                <div class="category-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3>Electrical</h3>
+                <p>Batteries, alternators, starters</p>
+                <div class="category-count">200+ items</div>
+            </div>
+
+            <div class="category-card" onclick="filterParts('tires')">
+                <div class="category-icon">
+                    <i class="fas fa-tire"></i>
+                </div>
+                <h3>Tires & Wheels</h3>
+                <p>All seasons, performance, winter</p>
+                <div class="category-count">300+ items</div>
+            </div>
+
+            <div class="category-card" onclick="filterParts('interior')">
+                <div class="category-icon">
+                    <i class="fas fa-chair"></i>
+                </div>
+                <h3>Interior</h3>
+                <p>Seats, mats, covers, accessories</p>
+                <div class="category-count">150+ items</div>
+            </div>
+
+            <div class="category-card" onclick="filterParts('exterior')">
+                <div class="category-icon">
+                    <i class="fas fa-car-crash"></i>
+                </div>
+                <h3>Exterior</h3>
+                <p>Mirrors, lights, body panels</p>
+                <div class="category-count">220+ items</div>
+            </div>
+
+            <div class="category-card" onclick="filterParts('accessories')">
+                <div class="category-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h3>Accessories</h3>
+                <p>Upgrades and customization</p>
+                <div class="category-count">400+ items</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Parts -->
+<section class="section" style="background: var(--light);">
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 48px;">
+            <div>
+                <h2 class="section-title" style="margin: 0 0 8px 0;">Featured Parts</h2>
+                <p style="color: var(--gray);">Popular items and special offers</p>
+            </div>
+
+            <div style="display: flex; gap: 12px;">
+                <select class="form-control" style="width: 200px;" onchange="sortParts(this.value)">
+                    <option value="popular">Most Popular</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="newest">Newest First</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="parts-grid">
+            <!-- Part 1 -->
+            <div class="part-card">
+                <div class="part-badge sale">20% OFF</div>
+                <div class="part-image">
+                    <i class="fas fa-filter" style="font-size: 80px; color: var(--gray-light);"></i>
+                </div>
+                <div class="part-info">
+                    <div class="part-category">Engine Parts</div>
+                    <h3 class="part-name">Premium Air Filter</h3>
+                    <div class="part-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span>(124 reviews)</span>
+                    </div>
+                    <div class="part-price">
+                        <span class="price-old">$49.99</span>
+                        <span class="price-new">$39.99</span>
+                    </div>
+                    <div class="part-stock in-stock">
+                        <i class="fas fa-check-circle"></i> In Stock
+                    </div>
+                    <div class="part-actions">
+                        <button class="btn btn-primary" style="flex: 1;">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Part 2 -->
+            <div class="part-card">
+                <div class="part-badge new">NEW</div>
+                <div class="part-image">
+                    <i class="fas fa-oil-can" style="font-size: 80px; color: var(--gray-light);"></i>
+                </div>
+                <div class="part-info">
+                    <div class="part-category">Fluids</div>
+                    <h3 class="part-name">Synthetic Motor Oil 5W-30</h3>
+                    <div class="part-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span>(98 reviews)</span>
+                    </div>
+                    <div class="part-price">
+                        <span class="price-new">$29.99</span>
+                    </div>
+                    <div class="part-stock in-stock">
+                        <i class="fas fa-check-circle"></i> In Stock
+                    </div>
+                    <div class="part-actions">
+                        <button class="btn btn-primary" style="flex: 1;">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Part 3 -->
+            <div class="part-card">
+                <div class="part-image">
+                    <i class="fas fa-car-battery" style="font-size: 80px; color: var(--gray-light);"></i>
+                </div>
+                <div class="part-info">
+                    <div class="part-category">Brake System</div>
+                    <h3 class="part-name">Ceramic Brake Pads Set</h3>
+                    <div class="part-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <span>(76 reviews)</span>
+                    </div>
+                    <div class="part-price">
+                        <span class="price-new">$89.99</span>
+                    </div>
+                    <div class="part-stock in-stock">
+                        <i class="fas fa-check-circle"></i> In Stock
+                    </div>
+                    <div class="part-actions">
+                        <button class="btn btn-primary" style="flex: 1;">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Part 4 -->
+            <div class="part-card">
+                <div class="part-badge sale">15% OFF</div>
+                <div class="part-image">
+                    <i class="fas fa-battery-full" style="font-size: 80px; color: var(--gray-light);"></i>
+                </div>
+                <div class="part-info">
+                    <div class="part-category">Electrical</div>
+                    <h3 class="part-name">12V Car Battery - 650 CCA</h3>
+                    <div class="part-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span>(203 reviews)</span>
+                    </div>
+                    <div class="part-price">
+                        <span class="price-old">$149.99</span>
+                        <span class="price-new">$127.49</span>
+                    </div>
+                    <div class="part-stock low-stock">
+                        <i class="fas fa-exclamation-circle"></i> Only 3 left
+                    </div>
+                    <div class="part-actions">
+                        <button class="btn btn-primary" style="flex: 1;">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Part 5 -->
+            <div class="part-card">
+                <div class="part-badge sale">40% OFF</div>
+                <div class="part-image">
+                    <i class="fas fa-tire" style="font-size: 80px; color: var(--gray-light);"></i>
+                </div>
+                <div class="part-info">
+                    <div class="part-category">Tires</div>
+                    <h3 class="part-name">All-Season Tire 225/65R17</h3>
+                    <div class="part-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span>(156 reviews)</span>
+                    </div>
+                    <div class="part-price">
+                        <span class="price-new">$129.99</span>
+                        <span class="price-unit">per tire</span>
+                    </div>
+                    <div class="part-stock in-stock">
+                        <i class="fas fa-check-circle"></i> In Stock
+                    </div>
+                    <div class="part-actions">
+                        <button class="btn btn-primary" style="flex: 1;">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Part 6 -->
+            <div class="part-card">
+                <div class="part-image">
+                    <i class="fas fa-lightbulb" style="font-size: 80px; color: var(--gray-light);"></i>
+                </div>
+                <div class="part-info">
+                    <div class="part-category">Lighting</div>
+                    <h3 class="part-name">LED Headlight Bulbs H11</h3>
+                    <div class="part-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span>(312 reviews)</span>
+                    </div>
+                    <div class="part-price">
+                        <span class="price-new">$59.99</span>
+                    </div>
+                    <div class="part-stock in-stock">
+                        <i class="fas fa-check-circle"></i> In Stock
+                    </div>
+                    <div class="part-actions">
+                        <button class="btn btn-primary" style="flex: 1;">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Parts Finder Tool -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Find Parts for Your Vehicle</h2>
+            <p class="section-subtitle">Enter your vehicle details to see compatible parts</p>
+        </div>
+
+        <div style="max-width: 800px; margin: 0 auto; background: var(--white); padding: 48px; border-radius: var(--radius-lg); box-shadow: var(--shadow);">
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+                <select class="form-control">
+                    <option value="">Year</option>
+                    <option value="2026">2026</option>
+                    <option value="2025">2025</option>
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                </select>
+
+                <select class="form-control">
+                    <option value="">Make</option>
+                    <option value="Toyota">Toyota</option>
+                    <option value="Honda">Honda</option>
+                    <option value="Ford">Ford</option>
+                </select>
+
+                <select class="form-control">
+                    <option value="">Model</option>
+                    <option value="Camry">Camry</option>
+                    <option value="Accord">Accord</option>
+                    <option value="F-150">F-150</option>
+                </select>
+
+                <button class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-search"></i>
+                    Search
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .parts-categories {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+    }
+
+    .category-card {
+        background: var(--white);
+        padding: 32px;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow);
+        text-align: center;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+    .category-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--primary-color);
+    }
+
+    .category-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+    }
+
+    .category-icon i {
+        font-size: 36px;
+        color: var(--white);
+    }
+
+    .category-card h3 {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .category-card p {
+        color: var(--gray);
+        font-size: 14px;
+        margin-bottom: 12px;
+    }
+
+    .category-count {
+        font-size: 13px;
+        color: var(--primary-color);
+        font-weight: 600;
+    }
+
+    .parts-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+    }
+
+    .part-card {
+        background: var(--white);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        transition: var(--transition);
+        position: relative;
+    }
+
+    .part-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .part-badge {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        z-index: 1;
+    }
+
+    .part-badge.sale {
+        background: var(--danger);
+        color: var(--white);
+    }
+
+    .part-badge.new {
+        background: var(--secondary-color);
+        color: var(--white);
+    }
+
+    .part-image {
+        height: 200px;
+        background: var(--light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 32px;
+    }
+
+    .part-info {
+        padding: 24px;
+    }
+
+    .part-category {
+        color: var(--primary-color);
+        font-size: 13px;
+        font-weight: 600;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+    }
+
+    .part-name {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: var(--dark);
+    }
+
+    .part-rating {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+
+    .stars {
+        color: var(--warning);
+        font-size: 14px;
+    }
+
+    .part-rating span {
+        font-size: 13px;
+        color: var(--gray);
+    }
+
+    .part-price {
+        margin-bottom: 12px;
+    }
+
+    .price-old {
+        text-decoration: line-through;
+        color: var(--gray);
+        font-size: 16px;
+        margin-right: 8px;
+    }
+
+    .price-new {
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--primary-color);
+    }
+
+    .price-unit {
+        font-size: 14px;
+        color: var(--gray);
+        margin-left: 4px;
+    }
+
+    .part-stock {
+        padding: 8px 12px;
+        border-radius: var(--radius);
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 16px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .part-stock.in-stock {
+        background: rgba(16, 185, 129, 0.1);
+        color: var(--secondary-color);
+    }
+
+    .part-stock.low-stock {
+        background: rgba(245, 158, 11, 0.1);
+        color: var(--warning);
+    }
+
+    .part-actions {
+        display: flex;
+        gap: 12px;
+    }
+
+    @media (max-width: 768px) {
+        .parts-categories {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .parts-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<script>
+    function scrollToCatalog() {
+        document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function filterParts(category) {
+        console.log('Filtering by:', category);
+        // Add your filtering logic here
+        alert('Showing ' + category + ' parts');
+    }
+
+    function sortParts(sortBy) {
+        console.log('Sorting by:', sortBy);
+        // Add your sorting logic here
+    }
+</script>
+
+{% endblock %}

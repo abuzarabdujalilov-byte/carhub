@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Car Sales
+{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <a href="{% url 'core:cars_list' %}" class="btn btn-outline" style="margin-bottom: 32px;">
+            <i class="fas fa-arrow-left"></i>
+            Back to Listings
+        </a>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-bottom: 60px;">
+            <!-- Car Images -->
+            <div>
+                <img src="{{ car.image.url }}" alt="{{ car.name }}" style="width: 100%; border-radius: var(--radius-lg); margin-bottom: 20px;">
+
+                <!-- Thumbnail Gallery -->
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;">
+                    {% for image in car.images.all %}
+                    <img src="{{ image.url }}" alt="{{ car.name }}" style="width: 100%; height: 100px; object-fit: cover; border-radius: var(--radius); cursor: pointer;">
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Car Info -->
+            <div>
+                <span class="card-badge">{{ car.condition }}</span>
+                <h1 style="font-size: 42px; font-weight: 800; margin: 16px 0;">{{ car.name }}</h1>
+                <p style="font-size: 18px; color: var(--gray); margin-bottom: 24px;">{{ car.year }} • {{ car.brand }}</p>
+
+                <div class="card-price" style="font-size: 48px; margin: 24px 0;">${{ car.price|floatformat:0 }}</div>
+
+                <div class="card-specs" style="margin: 32px 0;">
+                    <div class="spec-item">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>{{ car.mileage }} km</span>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fas fa-gas-pump"></i>
+                        <span>{{ car.fuel_type }}</span>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fas fa-cog"></i>
+                        <span>{{ car.transmission }}</span>
+                    </div>
+                    <div class="spec-item">
+                        <i class="fas fa-palette"></i>
+                        <span>{{ car.color }}</span>
+                    </div>
+                </div>
+                    <button class="btn btn-secondary btn-lg">
+                        <i class="fas fa-calendar"></i>
+                        Schedule Test Drive
+                    </button>
+                </div>
+
+                <!-- Key Features -->
+                <div style="background: var(--light); padding: 24px; border-radius: var(--radius-lg); margin-top: 32px;">
+                    <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 16px;">Key Features</h3>
+                    <ul style="list-style: none; display: grid; gap: 12px;">
+                        <li style="display: flex; align-items: center; gap: 12px;">
+                            <i class="fas fa-check-circle" style="color: var(--secondary-color);"></i>
+                            <span>{{ car.engine }}</span>
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 12px;">
+                            <i class="fas fa-check-circle" style="color: var(--secondary-color);"></i>
+                            <span>{{ car.horsepower }} HP</span>
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 12px;">
+                            <i class="fas fa-check-circle" style="color: var(--secondary-color);"></i>
+                            <span>{{ car.seats }} Seats</span>
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 12px;">
+                            <i class="fas fa-check-circle" style="color: var(--secondary-color);"></i>
+                            <span>{{ car.drivetrain }}</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Description -->
+        <div style="background: var(--white); padding: 48px; border-radius: var(--radius-lg); margin-bottom: 40px;">
+            <h2 style="font-size: 32px; font-weight: 800; margin-bottom: 24px;">Description</h2>
+            <p style="line-height: 1.8; color: var(--gray); font-size: 16px;">
+                {{ car.description }}
+            </p>
+        </div>
+
+        <!-- Specifications Table -->
+        <div style="background: var(--white); padding: 48px; border-radius: var(--radius-lg);">
+            <h2 style="font-size: 32px; font-weight: 800; margin-bottom: 32px;">Full Specifications</h2>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;">
+                <div style="padding: 20px; background: var(--light); border-radius: var(--radius);">
+                    <strong style="display: block; margin-bottom: 8px; color: var(--dark);">VIN Number</strong>
+                    <span style="color: var(--gray);">{{ car.vin }}</span>
+                </div>
+                <div style="padding: 20px; background: var(--light); border-radius: var(--radius);">
+                    <strong style="display: block; margin-bottom: 8px; color: var(--dark);">Body Type</strong>
+                    <span style="color: var(--gray);">{{ car.body_type }}</span>
+                </div>
+                <div style="padding: 20px; background: var(--light); border-radius: var(--radius);">
+                    <strong style="display: block; margin-bottom: 8px; color: var(--dark);">Engine</strong>
+                    <span style="color: var(--gray);">{{ car.engine }}</span>
+                </div>
+                <div style="padding: 20px; background: var(--light); border-radius: var(--radius);">
+                    <strong style="display: block; margin-bottom: 8px; color: var(--dark);">Transmission</strong>
+                    <span style="color: var(--gray);">{{ car.transmission }}</span>
+                </div>
+                <div style="padding: 20px; background: var(--light); border-radius: var(--radius);">
+                    <strong style="display: block; margin-bottom: 8px; color: var(--dark);">Fuel Economy</strong>
+                    <span style="color: var(--gray);">{{ car.fuel_economy }} L/100km</span>
+                </div>
+                <div style="padding: 20px; background: var(--light); border-radius: var(--radius);">
+                    <strong style="display: block; margin-bottom: 8px; color: var(--dark);">Doors</strong>
+                    <span style="color: var(--gray);">{{ car.doors }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

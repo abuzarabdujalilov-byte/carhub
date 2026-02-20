@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CarHub - Premium Cars{% endblock %}</title>
+    <meta name="description" content="{% block description %}Find your dream car at CarHub{% endblock %}">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    {% include 'components/_styles.html' %}
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    {% include 'components/_headers.html' %}
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% include 'components/_footer.html' %}
+    {% include 'components/_scripts.html' %}
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

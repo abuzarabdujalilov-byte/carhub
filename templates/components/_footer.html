@@ -1,0 +1,77 @@
+{% load static %}
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <!-- Company Info -->
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <i class="fas fa-car-side"></i>
+                    <span>Car<strong>Hub</strong></span>
+                </div>
+                <p class="footer-description">
+                    Your trusted partner in finding the perfect vehicle. Quality cars, exceptional service.
+                </p>
+            <div class="social-links">
+    <a href="https://www.tiktok.com/@just_prooez/"
+       class="social-link"
+       target="_blank"
+       rel="noopener noreferrer">
+        <i class="fab fa-tiktok"></i>
+    </a>
+
+    <a href="https://www.instagram.com/pro.oez/"
+       class="social-link"
+       target="_blank"
+       rel="noopener noreferrer">
+        <i class="fab fa-instagram"></i>
+    </a>
+            </div>
+            </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-section">
+                <h4 class="footer-title">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="{% url 'core:home' %}">Home</a></li>
+                    <li><a href="{% url 'core:cars_list' %}">Browse Cars</a></li>
+                    <li><a href="{% url 'core:about' %}">About Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Services -->
+            <div class="footer-section">
+                <h4 class="footer-title">Services</h4>
+                <ul class="footer-links">
+                    <li><a href="{% url 'core:car_sales'%}">Car Sales</a></li>
+                    <li><a href="{% url 'core:financing' %}">Financing</a></li>
+                    <li><a href="{% url 'core:trading' %}">Trade-In</a></li>
+                    <li><a href="{% url 'core:service_parts' %}">Service & Parts</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="footer-section">
+                <h4 class="footer-title">Contact Us</h4>
+                <ul class="footer-contact">
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Uzbekistan/Tashkent</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone"></i>
+                        <span>+998 90 992 91 71</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 CarHub. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="{% url 'core:privacy_policy' %}">Privacy Policy</a>
+                <a href="{% url 'core:service' %}">Terms of Service</a>
+                <a href="{% url 'core:cookie_policy' %}">Cookie Policy</a>
+            </div>
+        </div>
+</footer>

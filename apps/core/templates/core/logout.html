@@ -1,0 +1,440 @@
+<style>
+/* Authentication Pages Styles */
+:root {
+    --auth-primary: #2563eb;
+    --auth-dark: #1a1f2e;
+    --auth-darker: #0f1419;
+    --auth-blue: #2563eb;
+    --auth-red: #dc2626;
+    --auth-gold: #f59e0b;
+    --auth-gray: #6b7280;
+    --auth-light: #f9fafb;
+    --auth-success: #10b981;
+}
+
+.auth-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1a1f2e 0%, #2c3e50 50%, #34495e 100%);
+    padding: 60px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+        radial-gradient(circle at 20% 50%, rgba(37, 99, 235, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(220, 38, 38, 0.15) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.auth-section::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg width="60" height="60" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h60v60H0z" fill="none"/><path d="M30 0v60M0 30h60" stroke="rgba(255,255,255,0.02)" stroke-width="1"/></svg>');
+    pointer-events: none;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 520px;
+    position: relative;
+    z-index: 1;
+}
+
+.auth-card {
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+.auth-header {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    padding: 50px 40px 60px;
+    text-align: center;
+    position: relative;
+}
+
+.auth-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 30px;
+    background: white;
+    border-radius: 24px 24px 0 0;
+}
+
+.logout-icon {
+    width: 90px;
+    height: 90px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    animation: checkmark 0.6s ease-in-out;
+}
+
+@keyframes checkmark {
+    0% {
+        transform: scale(0) rotate(-45deg);
+    }
+    50% {
+        transform: scale(1.1) rotate(5deg);
+    }
+    100% {
+        transform: scale(1) rotate(0);
+    }
+}
+
+.logout-icon i {
+    font-size: 40px;
+    color: var(--auth-success);
+}
+
+.auth-title {
+    color: white;
+    font-size: 32px;
+    font-weight: 800;
+    margin: 0 0 12px 0;
+}
+
+.auth-subtitle {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 16px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.auth-body {
+    padding: 40px;
+    text-align: center;
+}
+
+.logout-message {
+    background: linear-gradient(135deg, #dbeafe 0%, #e0f2fe 100%);
+    border: 2px solid #bfdbfe;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 32px;
+}
+
+.logout-message i {
+    font-size: 48px;
+    color: var(--auth-blue);
+    margin-bottom: 16px;
+}
+
+.logout-message h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--auth-dark);
+    margin: 0 0 8px 0;
+}
+
+.logout-message p {
+    font-size: 14px;
+    color: var(--auth-gray);
+    margin: 0;
+    line-height: 1.6;
+}
+
+.logout-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.stat-card {
+    background: var(--auth-light);
+    border-radius: 12px;
+    padding: 20px 16px;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--auth-blue), #1d4ed8);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+}
+
+.stat-icon i {
+    font-size: 20px;
+    color: white;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--auth-dark);
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: var(--auth-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btn-action {
+    padding: 16px 24px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--auth-blue), #1d4ed8);
+    color: white;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
+}
+
+.btn-secondary {
+    background: white;
+    color: var(--auth-dark);
+    border: 2px solid #e5e7eb;
+}
+
+.btn-secondary:hover {
+    border-color: var(--auth-blue);
+    color: var(--auth-blue);
+    background: var(--auth-light);
+}
+
+.quick-links {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.quick-link {
+    padding: 14px;
+    background: var(--auth-light);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--auth-dark);
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s;
+}
+
+.quick-link:hover {
+    background: #e0f2fe;
+    color: var(--auth-blue);
+}
+
+.quick-link i {
+    font-size: 16px;
+}
+
+.auth-footer {
+    text-align: center;
+    padding: 24px 40px 40px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.footer-text {
+    font-size: 13px;
+    color: var(--auth-gray);
+    margin-bottom: 16px;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.social-link {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--auth-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--auth-gray);
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.social-link:hover {
+    background: var(--auth-blue);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .auth-section {
+        padding: 40px 16px;
+    }
+
+    .auth-header {
+        padding: 40px 24px 50px;
+    }
+
+    .auth-body {
+        padding: 32px 24px;
+    }
+
+    .auth-footer {
+        padding: 20px 24px 32px;
+    }
+
+    .auth-title {
+        font-size: 26px;
+    }
+
+    .logout-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-links {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<section class="auth-section">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="logout-icon">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h1 class="auth-title">Successfully Logged Out</h1>
+                <p class="auth-subtitle">Thank you for visiting! We hope to see you again soon.</p>
+            </div>
+
+            <div class="auth-body">
+                <div class="logout-message">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Your session has ended securely</h3>
+                    <p>All your data has been safely logged out. You can now close this window or continue browsing.</p>
+                </div>
+
+                <!-- Session Stats (Optional - You can populate with real data) -->
+                <div class="logout-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-value">-</div>
+                        <div class="stat-label">Session Time</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="stat-value">-</div>
+                        <div class="stat-label">Cars Viewed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="stat-value">-</div>
+                        <div class="stat-label">Favorites</div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <a href="{% url 'login' %}" class="btn-action btn-primary">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Sign In Again
+                    </a>
+                    <a href="{% url 'core:cars_list' %}" class="btn-action btn-secondary">
+                        <i class="fas fa-home"></i>
+                        Back to Home
+                    </a>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="quick-links">
+                    <a href="{% url 'core:cars_list' %}" class="quick-link">
+                        <i class="fas fa-car"></i>
+                        Browse Cars
+                    </a>
+                    <a href="#" class="quick-link">
+                        <i class="fas fa-info-circle"></i>
+                        About Us
+                    </a>
+                    <a href="#" class="quick-link">
+                        <i class="fas fa-phone"></i>
+                        Contact
+                    </a>
+                    <a href="#" class="quick-link">
+                        <i class="fas fa-question-circle"></i>
+                        Help Center
+                    </a>
+                </div>
+            </div>
+
+            <div class="auth-footer">
+                <p class="footer-text">Stay connected with us</p>
+                <div class="social-links">
+                    <a href="#" class="social-link">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
